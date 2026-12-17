@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة مجمع حلقات جامع المحسن بالبكيرية - النظام التعليمي والإداري المتكامل التابع للجمعية الخيرية لتحفيظ القرآن الكريم بمحافظة البكيرية" />
+  <meta name="theme-color" content="#114232" />
+  <title>منصة مجمع حلقات جامع المحسن بالبكيرية | الجمعية الخيرية لتحفيظ القرآن الكريم</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23114232'/%3E%3Cpath d='M32 12L46 24V50H18V24L32 12Z' fill='%23C5A059'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Tajawal & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- QRCode Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Tajawal"', 'sans-serif'],
+            display: ['"Tajawal"', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#114232',
+            emeraldHover: '#0C3125',
+            oliveCalm: '#4F6F52',
+            goldAccent: '#C5A059',
+            goldSoft: '#F4ECE1',
+            ivoryBg: '#FAF8F5',
+            darkBg: '#0F1714',
+            darkCard: '#17221E',
+            darkBorder: '#24352F'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Tajawal', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #4F6F5266; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #114232; }
+
+    .islamic-pattern {
+      background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#114232 0.75px, transparent 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .cert-border {
+      border: 10px double #C5A059;
+      box-shadow: inset 0 0 0 4px #114232, 0 12px 30px rgba(0,0,0,0.12);
+      background: linear-gradient(135deg, #FFFDF9 0%, #FAF5EA 100%);
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.3) 50%, rgba(148,163,184,0.18) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0; top: 0; width: 100%;
+        background: white !important; color: black !important;
+        padding: 15px !important; margin: 0 !important;
+        display: block !important;
+      }
+      .no-print { display: none !important; }
+    }
+    @page landscape-cert { size: A4 landscape; margin: 10mm; }
+    .print-landscape { page: landscape-cert; }
+  </style>
+</head>
+<body class="bg-ivoryBg text-slate-800 dark:bg-darkBg dark:text-slate-100 antialiased selection:bg-emeraldDeep selection:text-white">
+
+  <noscript>
+    <div class="p-8 text-center bg-emeraldDeep text-white font-bold">
+      يرجى تفعيل لغة JavaScript في المتصفح لتشغيل منصة مجمع حلقات جامع المحسن بالبكيرية.
+    </div>
+  </noscript>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm no-print"></div>
+
+  <!-- Accessible Modal Container -->
+  <div id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] hidden items-center justify-center p-4 overflow-y-auto no-print" onclick="if(event.target.id==='modal-backdrop') closeModal()">
+    <div id="modal-box" class="bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-8">
+      <div class="flex items-center justify-between px-6 py-4 bg-emeraldDeep text-white">
+        <h3 id="modal-title" class="text-lg font-bold font-display">عنوان النافذة</h3>
+        <button type="button" onclick="closeModal()" aria-label="إغلاق النافذة" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center transition">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Print Area -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- App Root -->
+  <div id="app"></div>
+
+  <!-- Firebase SDKs (Compat v10.12.2) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js" crossorigin="anonymous"></script>
+
+  <script>
+    /*************************************************************************
+     * 1. FIREBASE CONFIGURATION (almuhsin-quran-complex)
+     *************************************************************************/
+    const firebaseConfig = {
+      apiKey: "AIzaSyDUsaiISgM42vdmzXi1tTs_nQbDFCaIy_s",
+      authDomain: "almuhsin-quran-complex.firebaseapp.com",
+      projectId: "almuhsin-quran-complex",
+      storageBucket: "almuhsin-quran-complex.firebasestorage.app",
+      messagingSenderId: "981018729377",
+      appId: "1:981018729377:web:065d2533fe63d2af2389e0"
+    };
+
+    if (typeof firebase !== "undefined" && !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const fbAuth = typeof firebase !== "undefined" ? firebase.auth() : null;
+    const fbDb = typeof firebase !== "undefined" ? firebase.firestore() : null;
+    const fbStorage = typeof firebase !== "undefined" && firebase.storage ? firebase.storage() : null;
+
+    /*************************************************************************
+     * 2. SECURITY, SANITIZATION & DATE HELPERS
+     *************************************************************************/
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeCsvCell(cell) {
+      let str = String(cell === null || cell === undefined ? "" : cell);
+      if (/^[=+\-@\t\r]/.test(str)) str = "'" + str;
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function genId(prefix = "ID") {
+      if (typeof crypto !== "undefined" && crypto.randomUUID) {
+        return `${prefix}-${crypto.randomUUID()}`;
+      }
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function genShortCode(len = 8) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const arr = new Uint8Array(len);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => chars[b % chars.length]).join("");
+    }
+
+    function validateSaudiNid(nid) {
+      return /^[12]\d{9}$/.test(String(nid || "").trim());
+    }
+
+    function todayRiyadh(offsetDays = 0) {
+      const dt = new Date(Date.now() + offsetDays * 86400000);
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(dt);
+      const y = parts.find(p => p.type === "year").value;
+      const m = parts.find(p => p.type === "month").value;
+      const d = parts.find(p => p.type === "day").value;
+      return `${y}-${m}-${d}`;
+    }
+
+    function hijriAuto(dateStr) {
+      try {
+        const dt = dateStr ? new Date(dateStr + "T12:00:00") : new Date();
+        return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+          day: "numeric", month: "long", year: "numeric"
+        }).format(dt);
+      } catch (e) { return ""; }
+    }
+
+    /*************************************************************************
+     * 3. MADINAH MUSHAF METADATA (604 PAGES, 114 SURAHS, 30 JUZ)
+     *************************************************************************/
+    const QURAN_SURAHS = [
+      { id: 1, name: "الفاتحة", ayahs: 7, startPage: 1, endPage: 1 },
+      { id: 2, name: "البقرة", ayahs: 286, startPage: 2, endPage: 49 },
+      { id: 3, name: "آل عمران", ayahs: 200, startPage: 50, endPage: 76 },
+      { id: 4, name: "النساء", ayahs: 176, startPage: 77, endPage: 106 },
+      { id: 5, name: "المائدة", ayahs: 120, startPage: 106, endPage: 127 },
+      { id: 6, name: "الأنعام", ayahs: 165, startPage: 128, endPage: 150 },
+      { id: 7, name: "الأعراف", ayahs: 206, startPage: 151, endPage: 176 },
+      { id: 8, name: "الأنفال", ayahs: 75, startPage: 177, endPage: 186 },
+      { id: 9, name: "التوبة", ayahs: 129, startPage: 187, endPage: 207 },
+      { id: 10, name: "يونس", ayahs: 109, startPage: 208, endPage: 221 },
+      { id: 11, name: "هود", ayahs: 123, startPage: 221, endPage: 235 },
+      { id: 12, name: "يوسف", ayahs: 111, startPage: 235, endPage: 248 },
+      { id: 13, name: "الرعد", ayahs: 43, startPage: 249, endPage: 255 },
+      { id: 14, name: "إبراهيم", ayahs: 52, startPage: 255, endPage: 261 },
+      { id: 15, name: "الحجر", ayahs: 99, startPage: 262, endPage: 267 },
+      { id: 16, name: "النحل", ayahs: 128, startPage: 267, endPage: 281 },
+      { id: 17, name: "الإسراء", ayahs: 111, startPage: 282, endPage: 293 },
+      { id: 18, name: "الكهف", ayahs: 110, startPage: 293, endPage: 304 },
+      { id: 19, name: "مريم", ayahs: 98, startPage: 305, endPage: 312 },
+      { id: 20, name: "طه", ayahs: 135, startPage: 312, endPage: 321 },
+      { id: 21, name: "الأنبياء", ayahs: 112, startPage: 322, endPage: 331 },
+      { id: 22, name: "الحج", ayahs: 78, startPage: 332, endPage: 341 },
+      { id: 23, name: "المؤمنون", ayahs: 118, startPage: 342, endPage: 349 },
+      { id: 24, name: "النور", ayahs: 64, startPage: 350, endPage: 359 },
+      { id: 25, name: "الفرقان", ayahs: 77, startPage: 359, endPage: 366 },
+      { id: 26, name: "الشعراء", ayahs: 227, startPage: 367, endPage: 376 },
+      { id: 27, name: "النمل", ayahs: 93, startPage: 377, endPage: 385 },
+      { id: 28, name: "القصص", ayahs: 88, startPage: 385, endPage: 396 },
+      { id: 29, name: "العنكبوت", ayahs: 69, startPage: 396, endPage: 404 },
+      { id: 30, name: "الروم", ayahs: 60, startPage: 404, endPage: 410 },
+      { id: 31, name: "لقمان", ayahs: 34, startPage: 411, endPage: 414 },
+      { id: 32, name: "السجدة", ayahs: 30, startPage: 415, endPage: 417 },
+      { id: 33, name: "الأحزاب", ayahs: 73, startPage: 418, endPage: 427 },
+      { id: 34, name: "سبأ", ayahs: 54, startPage: 428, endPage: 434 },
+      { id: 35, name: "فاطر", ayahs: 45, startPage: 434, endPage: 440 },
+      { id: 36, name: "يس", ayahs: 83, startPage: 440, endPage: 445 },
+      { id: 37, name: "الصافات", ayahs: 182, startPage: 446, endPage: 452 },
+      { id: 38, name: "ص", ayahs: 88, startPage: 453, endPage: 458 },
+      { id: 39, name: "الزمر", ayahs: 75, startPage: 458, endPage: 467 },
+      { id: 40, name: "غافر", ayahs: 85, startPage: 467, endPage: 476 },
+      { id: 41, name: "فصلت", ayahs: 54, startPage: 477, endPage: 482 },
+      { id: 42, name: "الشورى", ayahs: 53, startPage: 483, endPage: 489 },
+      { id: 43, name: "الزخرف", ayahs: 89, startPage: 489, endPage: 495 },
+      { id: 44, name: "الدخان", ayahs: 59, startPage: 496, endPage: 498 },
+      { id: 45, name: "الجاثية", ayahs: 37, startPage: 499, endPage: 502 },
+      { id: 46, name: "الأحقاف", ayahs: 35, startPage: 502, endPage: 506 },
+      { id: 47, name: "محمد", ayahs: 38, startPage: 507, endPage: 510 },
+      { id: 48, name: "الفتح", ayahs: 29, startPage: 511, endPage: 515 },
+      { id: 49, name: "الحجرات", ayahs: 18, startPage: 515, endPage: 517 },
+      { id: 50, name: "ق", ayahs: 45, startPage: 518, endPage: 520 },
+      { id: 51, name: "الذاريات", ayahs: 60, startPage: 520, endPage: 523 },
+      { id: 52, name: "الطور", ayahs: 49, startPage: 523, endPage: 525 },
+      { id: 53, name: "النجم", ayahs: 62, startPage: 526, endPage: 528 },
+      { id: 54, name: "القمر", ayahs: 55, startPage: 528, endPage: 531 },
+      { id: 55, name: "الرحمن", ayahs: 78, startPage: 531, endPage: 534 },
+      { id: 56, name: "الواقعة", ayahs: 96, startPage: 534, endPage: 537 },
+      { id: 57, name: "الحديد", ayahs: 29, startPage: 537, endPage: 541 },
+      { id: 58, name: "المجادلة", ayahs: 22, startPage: 542, endPage: 545 },
+      { id: 59, name: "الحشر", ayahs: 24, startPage: 545, endPage: 548 },
+      { id: 60, name: "الممتحنة", ayahs: 13, startPage: 549, endPage: 551 },
+      { id: 61, name: "الصف", ayahs: 14, startPage: 551, endPage: 552 },
+      { id: 62, name: "الجمعة", ayahs: 11, startPage: 553, endPage: 554 },
+      { id: 63, name: "المنافقون", ayahs: 11, startPage: 554, endPage: 555 },
+      { id: 64, name: "التغابن", ayahs: 18, startPage: 556, endPage: 557 },
+      { id: 65, name: "الطلاق", ayahs: 12, startPage: 558, endPage: 559 },
+      { id: 66, name: "التحريم", ayahs: 12, startPage: 560, endPage: 561 },
+      { id: 67, name: "الملك", ayahs: 30, startPage: 562, endPage: 564 },
+      { id: 68, name: "القلم", ayahs: 52, startPage: 564, endPage: 566 },
+      { id: 69, name: "الحاقة", ayahs: 52, startPage: 566, endPage: 568 },
+      { id: 70, name: "المعارج", ayahs: 44, startPage: 568, endPage: 570 },
+      { id: 71, name: "نوح", ayahs: 28, startPage: 570, endPage: 571 },
+      { id: 72, name: "الجن", ayahs: 28, startPage: 572, endPage: 573 },
+      { id: 73, name: "المزمل", ayahs: 20, startPage: 574, endPage: 575 },
+      { id: 74, name: "المدثر", ayahs: 56, startPage: 575, endPage: 577 },
+      { id: 75, name: "القيامة", ayahs: 40, startPage: 577, endPage: 578 },
+      { id: 76, name: "الإنسان", ayahs: 31, startPage: 578, endPage: 580 },
+      { id: 77, name: "المرسلات", ayahs: 50, startPage: 580, endPage: 581 },
+      { id: 78, name: "النبأ", ayahs: 40, startPage: 582, endPage: 583 },
+      { id: 79, name: "النازعات", ayahs: 46, startPage: 583, endPage: 584 },
+      { id: 80, name: "عبس", ayahs: 42, startPage: 585, endPage: 585 },
+      { id: 81, name: "التكوير", ayahs: 29, startPage: 586, endPage: 586 },
+      { id: 82, name: "الانفطار", ayahs: 19, startPage: 587, endPage: 587 },
+      { id: 83, name: "المطففين", ayahs: 36, startPage: 587, endPage: 589 },
+      { id: 84, name: "الانشقاق", ayahs: 25, startPage: 589, endPage: 589 },
+      { id: 85, name: "البروج", ayahs: 22, startPage: 590, endPage: 590 },
+      { id: 86, name: "الطارق", ayahs: 17, startPage: 591, endPage: 591 },
+      { id: 87, name: "الأعلى", ayahs: 19, startPage: 591, endPage: 592 },
+      { id: 88, name: "الغاشية", ayahs: 26, startPage: 592, endPage: 592 },
+      { id: 89, name: "الفجر", ayahs: 30, startPage: 593, endPage: 594 },
+      { id: 90, name: "البلد", ayahs: 20, startPage: 594, endPage: 594 },
+      { id: 91, name: "الشمس", ayahs: 15, startPage: 595, endPage: 595 },
+      { id: 92, name: "الليل", ayahs: 21, startPage: 595, endPage: 596 },
+      { id: 93, name: "الضحى", ayahs: 11, startPage: 596, endPage: 596 },
+      { id: 94, name: "الشرح", ayahs: 8, startPage: 596, endPage: 596 },
+      { id: 95, name: "التين", ayahs: 8, startPage: 597, endPage: 597 },
+      { id: 96, name: "العلق", ayahs: 19, startPage: 597, endPage: 597 },
+      { id: 97, name: "القدر", ayahs: 5, startPage: 598, endPage: 598 },
+      { id: 98, name: "البينة", ayahs: 8, startPage: 598, endPage: 599 },
+      { id: 99, name: "الزلزلة", ayahs: 8, startPage: 599, endPage: 599 },
+      { id: 100, name: "العاديات", ayahs: 11, startPage: 599, endPage: 600 },
+      { id: 101, name: "القارعة", ayahs: 11, startPage: 600, endPage: 600 },
+      { id: 102, name: "التكاثر", ayahs: 8, startPage: 600, endPage: 600 },
+      { id: 103, name: "العصر", ayahs: 3, startPage: 601, endPage: 601 },
+      { id: 104, name: "الهمزة", ayahs: 9, startPage: 601, endPage: 601 },
+      { id: 105, name: "الفيل", ayahs: 5, startPage: 601, endPage: 601 },
+      { id: 106, name: "قريش", ayahs: 4, startPage: 602, endPage: 602 },
+      { id: 107, name: "الماعون", ayahs: 7, startPage: 602, endPage: 602 },
+      { id: 108, name: "الكوثر", ayahs: 3, startPage: 602, endPage: 602 },
+      { id: 109, name: "الكافرون", ayahs: 6, startPage: 603, endPage: 603 },
+      { id: 110, name: "النصر", ayahs: 3, startPage: 603, endPage: 603 },
+      { id: 111, name: "المسد", ayahs: 5, startPage: 603, endPage: 603 },
+      { id: 112, name: "الإخلاص", ayahs: 4, startPage: 604, endPage: 604 },
+      { id: 113, name: "الفلق", ayahs: 5, startPage: 604, endPage: 604 },
+      { id: 114, name: "الناس", ayahs: 6, startPage: 604, endPage: 604 }
+    ];
+
+    const JUZ_BOUNDARIES = [
+      { juz: 1, startPage: 1, endPage: 21.99 }, { juz: 2, startPage: 22, endPage: 41.99 },
+      { juz: 3, startPage: 42, endPage: 61.99 }, { juz: 4, startPage: 62, endPage: 81.99 },
+      { juz: 5, startPage: 82, endPage: 101.99 }, { juz: 6, startPage: 102, endPage: 121.99 },
+      { juz: 7, startPage: 122, endPage: 141.99 }, { juz: 8, startPage: 142, endPage: 161.99 },
+      { juz: 9, startPage: 162, endPage: 181.99 }, { juz: 10, startPage: 182, endPage: 201.99 },
+      { juz: 11, startPage: 202, endPage: 221.99 }, { juz: 12, startPage: 222, endPage: 241.99 },
+      { juz: 13, startPage: 242, endPage: 261.99 }, { juz: 14, startPage: 262, endPage: 281.99 },
+      { juz: 15, startPage: 282, endPage: 301.99 }, { juz: 16, startPage: 302, endPage: 321.99 },
+      { juz: 17, startPage: 322, endPage: 341.99 }, { juz: 18, startPage: 342, endPage: 361.99 },
+      { juz: 19, startPage: 362, endPage: 381.99 }, { juz: 20, startPage: 382, endPage: 401.99 },
+      { juz: 21, startPage: 402, endPage: 421.99 }, { juz: 22, startPage: 422, endPage: 441.99 },
+      { juz: 23, startPage: 442, endPage: 461.99 }, { juz: 24, startPage: 462, endPage: 481.99 },
+      { juz: 25, startPage: 482, endPage: 501.99 }, { juz: 26, startPage: 502, endPage: 521.99 },
+      { juz: 27, startPage: 522, endPage: 541.99 }, { juz: 28, startPage: 542, endPage: 561.99 },
+      { juz: 29, startPage: 562, endPage: 581.99 }, { juz: 30, startPage: 582, endPage: 604.99 }
+    ];
+
+    function ayahToPos(surahId, ayah, isEnd = false) {
+      const s = QURAN_SURAHS.find(x => x.id === Number(surahId));
+      if (!s) return 1;
+      const span = (s.endPage + 1) - s.startPage;
+      const clamped = Math.max(1, Math.min(s.ayahs, Number(ayah)));
+      const frac = isEnd ? (clamped / s.ayahs) : ((clamped - 1) / s.ayahs);
+      return +(s.startPage + frac * span).toFixed(4);
+    }
+
+    function calcSegmentPages(surahId, fromAyah, toAyah) {
+      return +Math.max(0.05, ayahToPos(surahId, toAyah, true) - ayahToPos(surahId, fromAyah, false)).toFixed(2);
+    }
+
+    function mergeIntervals(intervals) {
+      if (!intervals.length) return [];
+      const sorted = intervals.map(iv => [Math.min(iv[0], iv[1]), Math.max(iv[0], iv[1])]).sort((a, b) => a[0] - b[0]);
+      const merged = [sorted[0]];
+      for (let i = 1; i < sorted.length; i++) {
+        const prev = merged[merged.length - 1];
+        const curr = sorted[i];
+        if (curr[0] <= prev[1] + 0.001) prev[1] = Math.max(prev[1], curr[1]);
+        else merged.push(curr);
+      }
+      return merged;
+    }
+
+    function prevJuzIntervals(count) {
+      const n = Math.max(0, Math.min(30, Math.floor(Number(count) || 0)));
+      const res = [];
+      for (let i = 0; i < n; i++) {
+        const b = JUZ_BOUNDARIES[29 - i];
+        if (b) res.push([b.startPage, b.endPage + 0.01]);
+      }
+      return res;
+    }
+
+    function hasOverlap(student, memRecords, surahId, fromAyah, toAyah) {
+      const ns = ayahToPos(surahId, fromAyah, false);
+      const ne = ayahToPos(surahId, toAyah, true);
+      const existing = [
+        ...prevJuzIntervals(student?.prevJuz || 0),
+        ...memRecords.map(r => [ayahToPos(r.surahId, r.fromAyah, false), ayahToPos(r.surahId, r.toAyah, true)])
+      ];
+      return existing.some(([s, e]) => Math.max(ns, s) < Math.min(ne, e) - 0.005);
+    }
+
+    /*************************************************************************
+     * 4. APPLICATION STATE, ROLES & PERMISSIONS
+     *************************************************************************/
+    const DEFAULT_SETTINGS = {
+      complexName: "مجمع حلقات جامع المحسن بالبكيرية",
+      associationName: "الجمعية الخيرية لتحفيظ القرآن الكريم في محافظة البكيرية",
+      associationUrl: "https://www.quran-b.org.sa/",
+      city: "محافظة البكيرية - منطقة القصيم",
+      phone: "0163350000",
+      email: "info@almuhsin-quran.sa",
+      complexLogo: "",
+      associationLogo: "",
+      directorName: "مدير المجمع",
+      enableAbsenceAlerts: true,
+      absenceThreshold: 3,
+      examPassScore: 70,
+      gradeThresholds: { excellent: 90, veryGood: 80, good: 70 },
+      pdplVersion: "PDPL-2026.1",
+      pdplNotice: "تلتزم منصة مجمع حلقات جامع المحسن بالبكيرية بنظام حماية البيانات الشخصية السعودي (PDPL). تُخزَّن البيانات وتعالج تقنيًا عبر البنية السحابية المؤمَّنة لـ Google Firebase، وتُستخدم حصرًا لأغراض التعليم والمتابعة القرآنية."
+    };
+
+    const ROLES = {
+      super_admin: "مدير النظام (Super Admin)",
+      director: "مدير المجمع",
+      supervisor: "المشرف التعليمي",
+      teacher: "المعلم",
+      student: "الطالب",
+      guardian: "ولي الأمر"
+    };
+
+    const PERMS = {
+      super_admin: ["all"],
+      director: ["dashboard", "circles", "students", "admissions", "attendance", "hifz", "exams", "plans", "staff", "reports", "certificates", "announcements", "view_id"],
+      supervisor: ["dashboard", "circles", "students", "attendance", "hifz", "exams", "plans", "staff_eval", "reports"],
+      teacher: ["dashboard", "my_circles", "attendance", "hifz", "exams", "plans"],
+      student: ["student_portal", "certificates"],
+      guardian: ["guardian_portal", "certificates"]
+    };
+
+    const AppState = {
+      darkMode: localStorage.getItem("almuhsin_dark") === "1" || (localStorage.getItem("almuhsin_dark") === null && window.matchMedia?.("(prefers-color-scheme: dark)").matches),
+      loading: true,
+      syncState: "online",
+      currentUser: null,
+      activeTab: "dashboard",
+      studentSearch: "",
+      studentCircleFilter: "ALL",
+      studentPage: 1,
+      revealedIds: {},
+      attendanceDrafts: {},
+      progressCache: new Map(),
+      filters: { term: "ALL", circleId: "ALL", teacherId: "ALL", level: "ALL" },
+      reportFilter: { type: "rep_complex", circleId: "ALL", studentId: "", month: todayRiyadh().slice(0, 7) },
+      charts: {},
+      unsubs: [],
+      data: {
+        Settings: { ...DEFAULT_SETTINGS },
+        PublicSummary: { stats: { activeStudents: 0, totalCircles: 0, totalTeachers: 0, totalJuzMem: "0.0" }, Circles: [], Announcements: [], Settings: { ...DEFAULT_SETTINGS } },
+        AcademicTerms: [],
+        Users: [],
+        Supervisors: [],
+        Teachers: [],
+        Circles: [],
+        Guardians: [],
+        Students: [],
+        Enrollments: [],
+        Attendance: [],
+        MemorizationRecords: [],
+        RevisionRecords: [],
+        Evaluations: [],
+        Exams: [],
+        ExamResults: [],
+        EducationalPlans: [],
+        Notifications: [],
+        Certificates: [],
+        Announcements: [],
+        PendingAdmissions: [],
+        AuditLogs: []
+      }
+    };
+
+    function hasPerm(p) {
+      const r = AppState.currentUser?.role;
+      if (!r) return false;
+      const list = PERMS[r] || [];
+      return list.includes("all") || list.includes(p);
+    }
+
+    function gradeFor(score) {
+      const th = AppState.data.Settings.gradeThresholds || { excellent: 90, veryGood: 80, good: 70 };
+      const s = Number(score);
+      if (s >= th.excellent) return "ممتاز";
+      if (s >= th.veryGood) return "جيد جدًا";
+      if (s >= th.good) return "جيد";
+      return "يحتاج إلى تحسين";
+    }
+
+    function calcProgress(studentId) {
+      if (AppState.progressCache.has(studentId)) return AppState.progressCache.get(studentId);
+      const st = AppState.data.Students.find(s => s.id === studentId);
+      if (!st) return { totalPagesHifz: 0, totalJuzHifz: 0, totalPagesRev: 0, percent: 0, juzStatus: Array(30).fill("none") };
+      const mems = AppState.data.MemorizationRecords.filter(r => r.studentId === studentId);
+      const revs = AppState.data.RevisionRecords.filter(r => r.studentId === studentId);
+      const passedKhatmah = AppState.data.ExamResults.some(e => e.studentId === studentId && e.examType === "اختبار القرآن كاملًا" && Number(e.score) >= (AppState.data.Settings.examPassScore || 70));
+
+      const raw = [
+        ...prevJuzIntervals(st.prevJuz || 0),
+        ...mems.map(r => [ayahToPos(r.surahId, r.fromAyah, false), ayahToPos(r.surahId, r.toAyah, true)])
+      ];
+      const merged = mergeIntervals(raw);
+      const totalPagesHifz = passedKhatmah ? 604 : +Math.min(604, merged.reduce((sum, [s, e]) => sum + Math.max(0, e - s), 0)).toFixed(1);
+      const totalJuzHifz = +(totalPagesHifz / 20.133).toFixed(1);
+      const percent = passedKhatmah ? 100 : Math.min(100, Math.round((totalPagesHifz / 604) * 100));
+      const juzStatus = JUZ_BOUNDARIES.map(b => {
+        if (passedKhatmah) return "completed";
+        const len = (b.endPage + 0.01) - b.startPage;
+        let cov = 0;
+        merged.forEach(([s, e]) => { cov += Math.max(0, Math.min(e, b.endPage + 0.01) - Math.max(s, b.startPage)); });
+        if (cov >= len - 0.15) return "completed";
+        if (cov > 0.05) return "in_progress";
+        return "none";
+      });
+      const totalPagesRev = +revs.reduce((sum, r) => sum + Number(r.pages || 0), 0).toFixed(1);
+      const res = { totalPagesHifz, totalJuzHifz, totalPagesRev, percent, juzStatus };
+      AppState.progressCache.set(studentId, res);
+      return res;
+    }
+
+    function scopedCircles() {
+      const u = AppState.currentUser;
+      if (!u) return AppState.data.PublicSummary.Circles || [];
+      if (u.role === "teacher") return AppState.data.Circles.filter(c => c.teacherId === u.refId);
+      if (u.role === "supervisor") return AppState.data.Circles.filter(c => c.supervisorId === u.refId);
+      return AppState.data.Circles;
+    }
+
+    function scopedStudents() {
+      const u = AppState.currentUser;
+      if (!u) return [];
+      if (u.role === "student") return AppState.data.Students.filter(s => s.id === u.refId);
+      if (u.role === "guardian") return AppState.data.Students.filter(s => s.guardianId === u.refId);
+      if (u.role === "teacher" || u.role === "supervisor") {
+        const cIds = scopedCircles().map(c => c.id);
+        return AppState.data.Students.filter(s => cIds.includes(s.circleId));
+      }
+      return AppState.data.Students;
+    }
+
+    /*************************************************************************
+     * 5. CLOUD SYNC, NOTIFICATIONS & MODALS
+     *************************************************************************/
+    let lastFailedFn = null;
+    async function cloudWrite(fn) {
+      AppState.syncState = "saving";
+      updateSyncBadge();
+      try {
+        await fn();
+        AppState.syncState = "online";
+        lastFailedFn = null;
+      } catch (err) {
+        AppState.syncState = "error";
+        lastFailedFn = fn;
+        showToast("فشل الحفظ السحابي: " + err.message, "error");
+      }
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge() {
+      const el = document.getElementById("sync-badge");
+      if (!el) return;
+      if (AppState.syncState === "saving") el.innerHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i class="fas fa-spinner fa-spin ml-1"></i>جاري الحفظ...</span>`;
+      else if (AppState.syncState === "error") el.innerHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700"><i class="fas fa-exclamation-triangle ml-1"></i>فشل الحفظ <button onclick="if(lastFailedFn) cloudWrite(lastFailedFn)" class="underline mr-1">إعادة</button></span>`;
+      else el.innerHTML = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fas fa-cloud ml-1"></i>متصل بالسحابة</span>`;
+    }
+
+    function showToast(msg, type = "success") {
+      const c = document.getElementById("toast-container");
+      const t = document.createElement("div");
+      const cls = type === "error" ? "bg-red-700" : type === "info" ? "bg-slate-800" : "bg-emeraldDeep";
+      t.className = `${cls} text-white border-r-4 border-goldAccent px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-semibold`;
+      t.innerHTML = `<i class="fas ${type === "error" ? "fa-exclamation-circle" : "fa-check-circle"}"></i><span>${escapeHtml(msg)}</span>`;
+      c.appendChild(t);
+      setTimeout(() => { t.remove(); }, 4000);
+    }
+
+    function openModal(title, html, maxW = "max-w-2xl") {
+      document.getElementById("modal-box").className = `bg-white dark:bg-darkCard border border-slate-200 dark:border-darkBorder rounded-2xl shadow-2xl w-full ${maxW} overflow-hidden my-8`;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      const b = document.getElementById("modal-backdrop");
+      b.classList.remove("hidden");
+      b.classList.add("flex");
+    }
+
+    function closeModal() {
+      const b = document.getElementById("modal-backdrop");
+      b.classList.add("hidden");
+      b.classList.remove("flex");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function confirmAction(title, msg, onYes) {
+      openModal(title, `
+        <div class="space-y-4">
+          <p class="text-sm leading-relaxed">${escapeHtml(msg)}</p>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">إلغاء</button>
+            <button type="button" id="conf-yes-btn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">تأكيد</button>
+          </div>
+        </div>
+      `, "max-w-md");
+      document.getElementById("conf-yes-btn").onclick = async () => { closeModal(); await onYes(); };
+    }
+
+    function toggleDarkMode() {
+      AppState.darkMode = !AppState.darkMode;
+      document.documentElement.classList.toggle("dark", AppState.darkMode);
+      localStorage.setItem("almuhsin_dark", AppState.darkMode ? "1" : "0");
+      renderApp();
+    }
+
+    function renderLogos(sm = false) {
+      const s = AppState.data.Settings;
+      const dim = sm ? "w-10 h-10 text-[10px]" : "w-14 h-14 text-xs";
+      const cLogo = s.complexLogo
+        ? `<img src="${escapeHtml(s.complexLogo)}" alt="شعار المجمع" class="${dim} object-contain rounded-xl border border-goldAccent/60 bg-white p-1" />`
+        : `<div class="${dim} rounded-xl border-2 border-dashed border-goldAccent/70 bg-goldSoft flex flex-col items-center justify-center text-emeraldDeep font-bold p-1 leading-tight"><i class="fas fa-mosque"></i><span>المجمع</span></div>`;
+      const aLogo = s.associationLogo
+        ? `<img src="${escapeHtml(s.associationLogo)}" alt="شعار الجمعية" class="${dim} object-contain rounded-xl border border-goldAccent/60 bg-white p-1" />`
+        : `<div class="${dim} rounded-xl border-2 border-dashed border-oliveCalm/60 bg-white flex flex-col items-center justify-center text-oliveCalm font-bold p-1 leading-tight"><i class="fas fa-book-quran"></i><span>الجمعية</span></div>`;
+      return `<div class="flex items-center gap-2">${cLogo}${aLogo}</div>`;
+    }
+
+    async function logAudit(action, details = "") {
+      if (!fbDb || !AppState.currentUser) return;
+      try {
+        await fbDb.collection("auditLogs").add({
+          timestamp: new Date().toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" }),
+          timestampISO: new Date().toISOString(),
+          user: AppState.currentUser.name,
+          role: AppState.currentUser.role,
+          action, details
+        });
+      } catch (e) {}
+    }
+
+    function clearListeners() {
+      AppState.unsubs.forEach(u => { try { u(); } catch (e) {} });
+      AppState.unsubs = [];
+    }
+
+    function listenCol(colName, queryRef, key, afterFn) {
+      const unsub = queryRef.onSnapshot(snap => {
+        AppState.data[key] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (["Students", "MemorizationRecords", "RevisionRecords", "ExamResults"].includes(key)) AppState.progressCache.clear();
+        if (afterFn) afterFn();
+        smartRender();
+      }, err => console.warn(`Listener ${colName}:`, err.message));
+      AppState.unsubs.push(unsub);
+    }
+
+    function initPublicSync() {
+      if (!fbDb) { AppState.loading = false; renderApp(); return; }
+      AppState.unsubs.push(
+        fbDb.collection("public_meta").doc("summary").onSnapshot(snap => {
+          if (snap.exists) {
+            AppState.data.PublicSummary = { ...AppState.data.PublicSummary, ...snap.data() };
+            if (snap.data().Settings) AppState.data.Settings = { ...DEFAULT_SETTINGS, ...snap.data().Settings };
+          }
+          AppState.loading = false;
+          if (!AppState.currentUser) renderApp();
+        }, () => { AppState.loading = false; if (!AppState.currentUser) renderApp(); })
+      );
+    }
+
+    async function syncPublicSummary() {
+      if (!["super_admin", "director"].includes(AppState.currentUser?.role) || !fbDb) return;
+      const activeStudents = AppState.data.Students.filter(s => s.status === "منتظم");
+      const activeCircles = AppState.data.Circles.filter(c => c.status === "active");
+      let totalJuz = 0;
+      activeStudents.forEach(s => { totalJuz += calcProgress(s.id).totalJuzHifz; });
+      const safeCircles = activeCircles.map(c => ({
+        id: c.id, name: c.name, type: c.type, level: c.level, days: c.days, time: c.time,
+        capacity: c.capacity, enrolledCount: activeStudents.filter(s => s.circleId === c.id).length
+      }));
+      const pubNews = AppState.data.Announcements.filter(a => a.audience === "الجميع");
+      try {
+        await fbDb.collection("public_meta").doc("summary").set({
+          Settings: AppState.data.Settings,
+          stats: { activeStudents: activeStudents.length, totalCircles: activeCircles.length, totalTeachers: AppState.data.Teachers.length, totalJuzMem: totalJuz.toFixed(1) },
+          Circles: safeCircles,
+          Announcements: pubNews
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    function initUserSync(u) {
+      clearListeners();
+      AppState.unsubs.push(fbDb.collection("settings").doc("general").onSnapshot(s => { if (s.exists) { AppState.data.Settings = { ...DEFAULT_SETTINGS, ...s.data() }; smartRender(); } }));
+      listenCol("academic_terms", fbDb.collection("academic_terms"), "AcademicTerms");
+      listenCol("announcements", fbDb.collection("announcements"), "Announcements");
+      listenCol("notifications", fbDb.collection("notifications").where("targetUserIds", "array-contains-any", [u.uid, u.refId || "NONE", "ALL"]), "Notifications");
+
+      if (["super_admin", "director"].includes(u.role)) {
+        listenCol("users", fbDb.collection("users"), "Users");
+        listenCol("supervisors", fbDb.collection("supervisors"), "Supervisors");
+        listenCol("teachers", fbDb.collection("teachers"), "Teachers");
+        listenCol("circles", fbDb.collection("circles"), "Circles", syncPublicSummary);
+        listenCol("guardians", fbDb.collection("guardians"), "Guardians");
+        listenCol("students", fbDb.collection("students"), "Students", syncPublicSummary);
+        listenCol("enrollments", fbDb.collection("enrollments"), "Enrollments");
+        listenCol("attendance", fbDb.collection("attendance"), "Attendance");
+        listenCol("memorization", fbDb.collection("memorization"), "MemorizationRecords", syncPublicSummary);
+        listenCol("revision", fbDb.collection("revision"), "RevisionRecords");
+        listenCol("evaluations", fbDb.collection("evaluations"), "Evaluations");
+        listenCol("exams", fbDb.collection("exams"), "Exams");
+        listenCol("examResults", fbDb.collection("examResults"), "ExamResults");
+        listenCol("plans", fbDb.collection("plans"), "EducationalPlans");
+        listenCol("certificates", fbDb.collection("certificates"), "Certificates");
+        listenCol("registration_requests", fbDb.collection("registration_requests"), "PendingAdmissions");
+        if (u.role === "super_admin") listenCol("auditLogs", fbDb.collection("auditLogs").orderBy("timestampISO", "desc"), "AuditLogs");
+      } else {
+        listenCol("circles", fbDb.collection("circles"), "Circles");
+        listenCol("teachers", fbDb.collection("teachers"), "Teachers");
+        listenCol("students", fbDb.collection("students"), "Students");
+        listenCol("attendance", fbDb.collection("attendance"), "Attendance");
+        listenCol("memorization", fbDb.collection("memorization"), "MemorizationRecords");
+        listenCol("revision", fbDb.collection("revision"), "RevisionRecords");
+        listenCol("examResults", fbDb.collection("examResults"), "ExamResults");
+        listenCol("plans", fbDb.collection("plans"), "EducationalPlans");
+        listenCol("certificates", fbDb.collection("certificates"), "Certificates");
+        listenCol("evaluations", fbDb.collection("evaluations"), "Evaluations");
+      }
+    }
+
+    function smartRender() {
+      const modalOpen = !document.getElementById("modal-backdrop").classList.contains("hidden");
+      if (modalOpen) return;
+      const mod = document.getElementById("module-content");
+      if (AppState.currentUser && mod) {
+        const ae = document.activeElement;
+        const id = ae?.id;
+        mod.innerHTML = renderModule();
+        if (id) document.getElementById(id)?.focus();
+        setTimeout(() => { initCharts(); renderQRs(); }, 20);
+      } else {
+        renderApp();
+      }
+    }
+
+    /*************************************************************************
+     * 6. AUTHENTICATION (FIREBASE AUTH ONLY - NO HARDCODED PASSWORDS)
+     *************************************************************************/
+    function openLoginModal() {
+      openModal("بوابة الدخول — مجمع حلقات جامع المحسن", `
+        <form onsubmit="doLogin(event)" class="space-y-4">
+          <div class="p-3 rounded-xl bg-goldSoft text-emeraldDeep text-xs font-medium">
+            <i class="fas fa-shield-alt ml-1"></i> الدخول محمي عبر Firebase Authentication وتُضبط الصلاحيات من الإدارة.
+          </div>
+          <div><label class="block text-xs font-bold mb-1">البريد الإلكتروني *</label><input type="email" id="lg-email" required class="w-full px-3 py-2.5 rounded-xl border dark:bg-darkBg dark:border-darkBorder text-sm" /></div>
+          <div><label class="block text-xs font-bold mb-1">كلمة المرور *</label><input type="password" id="lg-pass" required class="w-full px-3 py-2.5 rounded-xl border dark:bg-darkBg dark:border-darkBorder text-sm" /></div>
+          <div class="text-left"><button type="button" onclick="resetPass()" class="text-xs text-emeraldDeep dark:text-goldAccent underline">نسيت كلمة المرور؟</button></div>
+          <button type="submit" id="lg-btn" class="w-full py-3 rounded-xl bg-emeraldDeep hover:bg-emeraldHover text-white font-bold shadow">دخول آمن</button>
+        </form>
+      `, "max-w-md");
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById("lg-btn");
+      btn.disabled = true; btn.textContent = "جاري التحقق...";
+      try {
+        await fbAuth.signInWithEmailAndPassword(document.getElementById("lg-email").value.trim(), document.getElementById("lg-pass").value);
+        closeModal();
+      } catch (err) {
+        btn.disabled = false; btn.textContent = "دخول آمن";
+        showToast("بيانات الدخول غير صحيحة.", "error");
+      }
+    }
+
+    async function resetPass() {
+      const email = document.getElementById("lg-email")?.value.trim();
+      if (!email) return showToast("أدخل بريدك الإلكتروني أولاً.", "info");
+      try { await fbAuth.sendPasswordResetEmail(email); showToast("تم إرسال رابط إعادة تعيين كلمة المرور."); }
+      catch (e) { showToast(e.message, "error"); }
+    }
+
+    async function doLogout() {
+      await logAudit("تسجيل خروج", AppState.currentUser?.email || "");
+      clearListeners();
+      if (fbAuth) await fbAuth.signOut();
+      AppState.currentUser = null;
+      initPublicSync();
+      renderApp();
+    }
+
+    if (fbAuth) {
+      fbAuth.onAuthStateChanged(async user => {
+        if (!user) { AppState.currentUser = null; AppState.loading = false; renderApp(); return; }
+        try {
+          const token = await user.getIdTokenResult(true);
+          let role = token.claims.role || null;
+          let refId = token.claims.refId || null;
+          let name = user.displayName || user.email.split("@")[0];
+          let active = true;
+          const doc = await fbDb.collection("users").doc(user.uid).get();
+          if (doc.exists) {
+            const d = doc.data();
+            if (!role) role = d.role;
+            if (!refId) refId = d.refId || null;
+            if (d.name) name = d.name;
+            if (d.active === false) active = false;
+          }
+          if (!role || !active || !PERMS[role]) {
+            await fbAuth.signOut();
+            showToast("حسابك غير مفعّل أو غير مرتبط بصلاحية، راجع الإدارة.", "error");
+            AppState.loading = false; renderApp(); return;
+          }
+          AppState.currentUser = { uid: user.uid, email: user.email, name, role, refId };
+          AppState.activeTab = role === "student" ? "student_portal" : role === "guardian" ? "guardian_portal" : "dashboard";
+          AppState.loading = false;
+          initUserSync(AppState.currentUser);
+          logAudit("تسجيل دخول ناجح", `${name} (${role})`);
+          renderApp();
+        } catch (err) {
+          await fbAuth.signOut();
+          showToast("حسابك غير مفعّل، راجع الإدارة.", "error");
+          AppState.loading = false; renderApp();
+        }
+      });
+    }
+
+    /*************************************************************************
+     * 7. PUBLIC PORTAL (STATS, REGISTRATION, TRACKING, QR VERIFICATION)
+     *************************************************************************/
+    function renderPublicPortal() {
+      if (AppState.loading) {
+        return `<div class="max-w-7xl mx-auto p-6 space-y-6"><div class="skeleton-box h-16 rounded-2xl"></div><div class="skeleton-box h-72 rounded-3xl"></div><div class="grid md:grid-cols-3 gap-6"><div class="skeleton-box h-40 rounded-2xl"></div><div class="skeleton-box h-40 rounded-2xl"></div><div class="skeleton-box h-40 rounded-2xl"></div></div></div>`;
+      }
+      const s = AppState.data.Settings;
+      const pub = AppState.data.PublicSummary;
+      const stats = pub.stats || { activeStudents: 0, totalCircles: 0, totalTeachers: 0, totalJuzMem: "0.0" };
+      const circles = pub.Circles || [];
+      const news = pub.Announcements || [];
+
+      return `
+        <div class="min-h-screen flex flex-col">
+          <div class="bg-emeraldDeep text-white text-xs py-2 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div><i class="fas fa-mosque text-goldAccent ml-1"></i> ${escapeHtml(s.associationName)}</div>
+              <div class="flex items-center gap-3">
+                <a href="${escapeHtml(s.associationUrl)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldAccent">الموقع الرسمي للجمعية</a>
+                <button onclick="toggleDarkMode()" aria-label="تبديل المظهر" class="px-2 py-0.5 rounded bg-white/10"><i class="fas ${AppState.darkMode ? 'fa-sun text-goldAccent' : 'fa-moon'}"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <header class="bg-white/95 dark:bg-darkCard/95 backdrop-blur border-b border-slate-200 dark:border-darkBorder sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                ${renderLogos(false)}
+                <div>
+                  <h1 class="text-lg sm:text-xl font-extrabold text-emeraldDeep dark:text-goldAccent leading-tight">${escapeHtml(s.complexName)}</h1>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(s.associationName)}</p>
+                </div>
+              </div>
+              <nav class="flex flex-wrap items-center gap-2">
+                <button onclick="openTrackModal()" class="px-3 py-2 rounded-xl border text-xs font-bold hover:border-emeraldDeep"><i class="fas fa-search ml-1 text-emeraldDeep"></i> متابعة طلب</button>
+                <button onclick="openVerifyCertModal()" class="px-3 py-2 rounded-xl border text-xs font-bold hover:border-goldAccent"><i class="fas fa-qrcode ml-1 text-goldAccent"></i> التحقق من شهادة</button>
+                <button onclick="openRegModal()" class="px-3.5 py-2 rounded-xl bg-goldAccent hover:bg-amber-600 text-white text-xs font-bold shadow"><i class="fas fa-user-plus ml-1"></i> تسجيل طالب</button>
+                <button onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldHover text-white text-xs font-bold shadow"><i class="fas fa-lock ml-1"></i> بوابة الدخول</button>
+              </nav>
+            </div>
+          </header>
+
+          <section class="relative overflow-hidden bg-gradient-to-bl from-emeraldDeep via-[#16523E] to-oliveCalm text-white py-16 sm:py-24 px-4">
+            <div class="absolute inset-0 islamic-pattern opacity-15"></div>
+            <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-goldAccent/40 text-goldAccent text-xs font-bold">
+                  <i class="fas fa-star-and-crescent"></i> إشراف الجمعية الخيرية لتحفيظ القرآن الكريم بمحافظة البكيرية
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight">منصة <span class="text-goldAccent">مجمع حلقات جامع المحسن</span> بالبكيرية</h2>
+                <p class="text-base sm:text-lg text-slate-100/90 leading-relaxed max-w-2xl">نظام تعليمي وإداري متكامل للعناية بكتاب الله تعالى حفظًا وتلاوةً وتدبرًا، يربط الطالب والمعلم وولي الأمر وإدارة المجمع في بيئة قرآنية رقمية دقيقة.</p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="openRegModal()" class="px-6 py-3.5 rounded-xl bg-goldAccent hover:bg-amber-600 text-white font-bold shadow-lg">تقديم طلب التحاق طالب جديد</button>
+                  <button onclick="openLoginModal()" class="px-6 py-3.5 rounded-xl bg-white text-emeraldDeep hover:bg-ivoryBg font-bold shadow-lg">الدخول للوحة التشغيل</button>
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                  <div class="flex items-center justify-between mb-5">
+                    <h3 class="text-lg font-bold text-goldAccent"><i class="fas fa-chart-pie ml-1"></i> إحصائيات المجمع المعتمدة</h3>
+                    <span class="text-[11px] px-2.5 py-1 rounded-full bg-emeraldDeep/80 text-emerald-200">محدّثة من الإدارة</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="bg-white/10 rounded-2xl p-4"><div class="text-3xl font-extrabold">${escapeHtml(stats.activeStudents)}</div><div class="text-xs text-slate-200 mt-1">طالب منتظم</div></div>
+                    <div class="bg-white/10 rounded-2xl p-4"><div class="text-3xl font-extrabold text-goldAccent">${escapeHtml(stats.totalCircles)}</div><div class="text-xs text-slate-200 mt-1">حلقة قرآنية</div></div>
+                    <div class="bg-white/10 rounded-2xl p-4"><div class="text-3xl font-extrabold">${escapeHtml(stats.totalTeachers)}</div><div class="text-xs text-slate-200 mt-1">معلم مؤهل</div></div>
+                    <div class="bg-white/10 rounded-2xl p-4"><div class="text-3xl font-extrabold text-goldAccent">${escapeHtml(stats.totalJuzMem)}</div><div class="text-xs text-slate-200 mt-1">إجمالي الأجزاء</div></div>
+                  </div>
+                  <p class="text-xs text-slate-200 mt-4 text-center"><button onclick="openPrivacyModal()" class="underline text-goldAccent">سياسة الخصوصية وحماية البيانات (PDPL)</button></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 py-14">
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder shadow-sm"><h3 class="text-lg font-bold text-emeraldDeep dark:text-goldAccent mb-2"><i class="fas fa-book-open ml-2"></i>رسالة المجمع</h3><p class="text-sm text-slate-600 dark:text-slate-300">تنشئة جيل قرآني متقن لكتاب الله علمًا وعملاً، عبر حلقات منظمة وإشراف تربوي مستمر.</p></div>
+              <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder shadow-sm"><h3 class="text-lg font-bold text-emeraldDeep dark:text-goldAccent mb-2"><i class="fas fa-bullseye ml-2"></i>أهدافنا التعليمية</h3><p class="text-sm text-slate-600 dark:text-slate-300">ضبط الحفظ والمراجعة، إتقان التجويد، وإشراك ولي الأمر في متابعة مسيرة ابنه القرآنية.</p></div>
+              <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-200 dark:border-darkBorder shadow-sm"><h3 class="text-lg font-bold text-emeraldDeep dark:text-goldAccent mb-2"><i class="fas fa-award ml-2"></i>مسارات الإتقان</h3><p class="text-sm text-slate-600 dark:text-slate-300">تلقين، حفظ متدرج، إتقان للخاتمين، واختبارات دورية وشهادات مزودة برمز QR.</p></div>
+            </div>
+          </section>
+
+          <section class="bg-white/60 dark:bg-darkCard/40 border-y border-slate-200 dark:border-darkBorder py-14 px-4">
+            <div class="max-w-7xl mx-auto">
+              <h2 class="text-2xl font-extrabold text-emeraldDeep dark:text-goldAccent mb-6">الحلقات والبرامج القرآنية</h2>
+              ${circles.length === 0 ? `<p class="text-sm text-slate-500 text-center py-8">تُحدَّث قائمة الحلقات المتاحة من قبل إدارة المجمع.</p>` : `
+                <div class="grid md:grid-cols-3 gap-6">
+                  ${circles.map(c => `<div class="bg-white dark:bg-darkCard rounded-2xl p-6 border border-slate-200 dark:border-darkBorder shadow-sm">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emeraldDeep/10 text-emeraldDeep dark:text-goldAccent">${escapeHtml(c.type)}</span>
+                    <h3 class="text-lg font-bold mt-3 mb-1">${escapeHtml(c.name)}</h3>
+                    <p class="text-xs text-slate-500 mb-3">${escapeHtml(c.level)} • ${escapeHtml(c.time)}</p>
+                    <div class="text-xs border-t pt-3">المقاعد المتاحة: <strong>${Math.max(0, Number(c.capacity || 0) - Number(c.enrolledCount || 0))}</strong> من ${escapeHtml(c.capacity)}</div>
+                  </div>`).join("")}
+                </div>
+              `}
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 py-14 flex-1">
+            <h2 class="text-2xl font-extrabold text-emeraldDeep dark:text-goldAccent mb-6">أخبار وأنشطة المجمع</h2>
+            ${news.length === 0 ? `<p class="text-sm text-slate-500 text-center py-8">لا توجد إعلانات عامة حاليًا.</p>` : `
+              <div class="grid md:grid-cols-3 gap-6">
+                ${news.map(a => `<div class="bg-white dark:bg-darkCard rounded-2xl p-6 border border-slate-200 dark:border-darkBorder"><div class="flex justify-between text-xs mb-2"><span class="px-2 py-0.5 rounded bg-goldSoft text-emeraldDeep font-bold">${escapeHtml(a.category)}</span><span class="text-slate-400">${escapeHtml(a.date)}</span></div><h3 class="font-bold text-base mb-2">${escapeHtml(a.title)}</h3><p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(a.summary)}</p></div>`).join("")}
+              </div>
+            `}
+          </section>
+
+          <footer class="bg-emeraldDeep text-white py-8 px-4 text-xs">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between gap-4">
+              <div><strong class="text-goldAccent text-sm">${escapeHtml(s.complexName)}</strong><p class="mt-1 text-slate-200">${escapeHtml(s.associationName)} — ${escapeHtml(s.city)}</p></div>
+              <div><a href="${escapeHtml(s.associationUrl)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-goldAccent">الموقع الرسمي للجمعية</a> • <button onclick="openPrivacyModal()" class="underline hover:text-goldAccent">سياسة الخصوصية (PDPL)</button></div>
+            </div>
+          </footer>
+        </div>
+      `;
+    }
+
+    function openPrivacyModal() {
+      const s = AppState.data.Settings;
+      openModal("سياسة الخصوصية وحماية البيانات الشخصية (PDPL)", `<div class="space-y-3 text-sm leading-relaxed"><div class="p-3 rounded-xl bg-goldSoft text-emeraldDeep font-bold">الإصدار: ${escapeHtml(s.pdplVersion)}</div><p>${escapeHtml(s.pdplNotice)}</p></div>`, "max-w-lg");
+    }
+
+    function openRegModal() {
+      const circles = AppState.data.PublicSummary.Circles || [];
+      openModal("طلب تسجيل طالب جديد بالمجمع", `
+        <form onsubmit="submitReg(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold mb-1">اسم الطالب الرباعي *</label><input type="text" id="rg-name" required maxlength="100" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">رقم الهوية (10 أرقام تبدأ بـ 1 أو 2) *</label><input type="text" id="rg-nid" required pattern="[12][0-9]{9}" maxlength="10" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">تاريخ الميلاد *</label><input type="date" id="rg-dob" required max="${todayRiyadh()}" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">الأجزاء المحفوظة سابقًا</label><input type="number" id="rg-prev" min="0" max="30" value="0" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">اسم ولي الأمر *</label><input type="text" id="rg-gname" required class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+            <div><label class="block text-xs font-bold mb-1">جوال ولي الأمر *</label><input type="tel" id="rg-gphone" required pattern="05[0-9]{8}" maxlength="10" placeholder="05xxxxxxxx" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /></div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">الحلقة المفضلة</label><select id="rg-cir" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm"><option value="">-- اختيار إداري --</option>${circles.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join("")}</select></div>
+          <label class="flex items-start gap-2 p-3 rounded-xl bg-goldSoft border border-goldAccent text-xs text-emeraldDeep cursor-pointer"><input type="checkbox" id="rg-pdpl" required class="mt-0.5" /><span>أوافق بصفتي ولي الأمر على معالجة بيانات الطالب عبر Google Firebase وفق سياسة الخصوصية (${escapeHtml(AppState.data.Settings.pdplVersion)}).</span></label>
+          <button type="submit" id="rg-btn" class="w-full py-3 rounded-xl bg-emeraldDeep text-white font-bold">إرسال الطلب</button>
+        </form>
+      `);
+    }
+
+    async function submitReg(e) {
+      e.preventDefault();
+      if (Date.now() - Number(localStorage.getItem("almuhsin_reg_ts") || 0) < 60000) return showToast("يرجى الانتظار دقيقة قبل إرسال طلب جديد.", "error");
+      const nid = document.getElementById("rg-nid").value.trim();
+      if (!validateSaudiNid(nid)) return showToast("رقم الهوية غير صحيح.", "error");
+      const code = `REQ-${new Date().getFullYear()}-${genShortCode(6)}`;
+      try {
+        await fbDb.collection("registration_requests").doc(code).set({
+          trackingCode: code,
+          fullName: document.getElementById("rg-name").value.trim(),
+          nationalId: nid,
+          birthDate: document.getElementById("rg-dob").value,
+          prevJuz: Number(document.getElementById("rg-prev").value || 0),
+          guardianName: document.getElementById("rg-gname").value.trim(),
+          guardianPhone: document.getElementById("rg-gphone").value.trim(),
+          preferredCircleId: document.getElementById("rg-cir").value,
+          submittedAt: todayRiyadh(),
+          consentPDPL: true,
+          consentTimestamp: new Date().toISOString(),
+          pdplVersion: AppState.data.Settings.pdplVersion,
+          status: "pending", decisionReason: ""
+        });
+        localStorage.setItem("almuhsin_reg_ts", String(Date.now()));
+        openModal("تم استلام الطلب", `<div class="text-center space-y-4"><div class="text-3xl text-emerald-600"><i class="fas fa-check-circle"></i></div><p class="text-sm">احتفظ برقم المتابعة التالي للاستعلام عن حالة الطلب:</p><div class="p-3 rounded-xl bg-goldSoft font-mono text-xl font-extrabold text-emeraldDeep">${escapeHtml(code)}</div></div>`, "max-w-md");
+      } catch (err) { showToast("فشل إرسال الطلب: " + err.message, "error"); }
+    }
+
+    function openTrackModal() {
+      openModal("متابعة حالة طلب تسجيل", `
+        <form onsubmit="runTrack(event)" class="space-y-4">
+          <input type="text" id="tk-code" required placeholder="رقم المتابعة (REQ-2026-XXXXXX)" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg font-mono text-sm" />
+          <input type="tel" id="tk-phone" required placeholder="جوال ولي الأمر (05xxxxxxxx)" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">استعلام</button>
+          <div id="tk-res"></div>
+        </form>
+      `, "max-w-md");
+    }
+
+    async function runTrack(e) {
+      e.preventDefault();
+      const code = document.getElementById("tk-code").value.trim().toUpperCase();
+      const phone = document.getElementById("tk-phone").value.trim();
+      const box = document.getElementById("tk-res");
+      try {
+        const snap = await fbDb.collection("registration_requests").doc(code).get();
+        if (!snap.exists || snap.data().guardianPhone !== phone) { box.innerHTML = `<p class="text-xs text-red-600 font-bold">لا يوجد طلب مطابق.</p>`; return; }
+        const d = snap.data();
+        const st = d.status === "approved" ? "مقبول ✓" : d.status === "rejected" ? "مرفوض" : "قيد المراجعة";
+        box.innerHTML = `<div class="p-3 rounded-xl bg-goldSoft text-emeraldDeep text-xs space-y-1"><strong>الحالة: ${st}</strong><div>الطالب: ${escapeHtml(d.fullName)}</div>${d.decisionReason ? `<div>ملاحظة: ${escapeHtml(d.decisionReason)}</div>` : ""}</div>`;
+      } catch (err) { box.innerHTML = `<p class="text-xs text-red-600">${escapeHtml(err.message)}</p>`; }
+    }
+
+    function openVerifyCertModal(prefill = "") {
+      openModal("التحقق من شهادة إلكترونية", `
+        <div class="space-y-4">
+          <div class="flex gap-2">
+            <input type="text" id="vc-id" value="${escapeHtml(prefill)}" placeholder="CERT-2026-XXXXXXXX" class="flex-1 px-3 py-2 rounded-xl border dark:bg-darkBg font-mono text-sm" />
+            <button onclick="runVerifyCert()" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white font-bold text-sm">تحقق</button>
+          </div>
+          <div id="vc-res"></div>
+        </div>
+      `, "max-w-md");
+      if (prefill) runVerifyCert();
+    }
+
+    async function runVerifyCert() {
+      const id = document.getElementById("vc-id").value.trim().toUpperCase();
+      const box = document.getElementById("vc-res");
+      if (!id) return;
+      try {
+        const snap = await fbDb.collection("public_certificates").doc(id).get();
+        if (!snap.exists) { box.innerHTML = `<div class="p-3 rounded-xl bg-red-50 text-red-700 text-xs font-bold">لم يتم العثور على شهادة مطابقة.</div>`; return; }
+        const c = snap.data();
+        if (c.revoked) { box.innerHTML = `<div class="p-3 rounded-xl bg-red-50 text-red-700 text-xs font-bold">شهادة ملغاة: ${escapeHtml(c.revokeReason || "")}</div>`; return; }
+        box.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs space-y-1"><div class="font-bold text-sm">✓ شهادة صحيحة ومعتمدة</div><div>صاحب الشهادة: ${escapeHtml(c.publicStudentName)}</div><div>النوع: ${escapeHtml(c.type)}</div><div>التاريخ: ${escapeHtml(c.hijriDate)}</div></div>`;
+      } catch (e) { box.innerHTML = `<p class="text-xs text-red-600">${escapeHtml(e.message)}</p>`; }
+    }
+
+    /*************************************************************************
+     * 8. AUTHENTICATED SHELL & MODULES
+     *************************************************************************/
+    function getNav() {
+      const u = AppState.currentUser;
+      if (!u) return [];
+      if (u.role === "student") return [{ id: "student_portal", icon: "fa-user-graduate", label: "ملفي القرآني" }, { id: "certificates", icon: "fa-award", label: "الشهادات" }];
+      if (u.role === "guardian") return [{ id: "guardian_portal", icon: "fa-child", label: "متابعة الأبناء" }, { id: "certificates", icon: "fa-award", label: "الشهادات" }];
+      const items = [{ id: "dashboard", icon: "fa-chart-line", label: "لوحة التحكم" }];
+      if (hasPerm("circles") || hasPerm("my_circles")) items.push({ id: "circles", icon: "fa-mosque", label: "الحلقات" });
+      if (hasPerm("students") || hasPerm("my_circles")) items.push({ id: "students", icon: "fa-users", label: "الطلاب" });
+      if (hasPerm("admissions")) items.push({ id: "admissions", icon: "fa-user-plus", label: "طلبات الالتحاق", badge: AppState.data.PendingAdmissions.filter(a => a.status === "pending").length });
+      if (hasPerm("attendance")) items.push({ id: "attendance", icon: "fa-calendar-check", label: "الحضور والغياب" });
+      if (hasPerm("hifz")) items.push({ id: "hifz", icon: "fa-book-quran", label: "الحفظ والمراجعة" });
+      if (hasPerm("exams")) items.push({ id: "exams", icon: "fa-clipboard-check", label: "الاختبارات" });
+      if (hasPerm("plans")) items.push({ id: "plans", icon: "fa-tasks", label: "الخطط التعليمية" });
+      if (hasPerm("staff") || hasPerm("staff_eval")) items.push({ id: "staff", icon: "fa-chalkboard-teacher", label: "المعلمون والمشرفون" });
+      if (hasPerm("reports")) items.push({ id: "reports", icon: "fa-file-alt", label: "التقارير" });
+      if (hasPerm("certificates") || u.role === "teacher") items.push({ id: "certificates", icon: "fa-award", label: "الشهادات" });
+      if (hasPerm("announcements")) items.push({ id: "announcements", icon: "fa-bullhorn", label: "الإعلانات" });
+      if (u.role === "super_admin") items.push({ id: "settings", icon: "fa-cogs", label: "الإعدادات والأمان" });
+      return items;
+    }
+
+    function renderShell() {
+      const u = AppState.currentUser;
+      const nav = getNav();
+      const unread = AppState.data.Notifications.filter(n => !(n.readBy || []).includes(u.uid)).length;
+      return `
+        <div class="min-h-screen flex flex-col lg:flex-row">
+          <aside class="w-full lg:w-64 bg-emeraldDeep text-white flex flex-col shrink-0 lg:min-h-screen shadow-xl z-30">
+            <div class="p-4 border-b border-white/10 flex items-center gap-3">
+              ${renderLogos(true)}
+              <div class="min-w-0"><div class="font-bold text-sm text-goldAccent truncate">${escapeHtml(AppState.data.Settings.complexName)}</div><div class="text-[11px] text-slate-300 truncate">${escapeHtml(ROLES[u.role] || u.role)}</div></div>
+            </div>
+            <nav class="flex-1 p-3 flex lg:flex-col gap-1 overflow-x-auto">
+              ${nav.map(it => {
+                const act = AppState.activeTab === it.id;
+                return `<button onclick="AppState.activeTab='${it.id}'; renderApp();" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${act ? 'bg-goldAccent text-emeraldDeep font-bold shadow' : 'text-slate-100 hover:bg-white/10'}">
+                  <span class="flex items-center gap-2"><i class="fas ${it.icon} w-4 text-center"></i>${escapeHtml(it.label)}</span>
+                  ${it.badge ? `<span class="px-2 py-0.5 text-[10px] rounded-full bg-red-600 text-white">${it.badge}</span>` : ""}
+                </button>`;
+              }).join("")}
+            </nav>
+            <div class="p-3 border-t border-white/10"><button onclick="doLogout()" class="w-full py-2.5 rounded-xl bg-red-600/85 hover:bg-red-600 text-white text-xs font-bold"><i class="fas fa-sign-out-alt ml-1"></i> تسجيل الخروج</button></div>
+          </aside>
+          <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white dark:bg-darkCard border-b border-slate-200 dark:border-darkBorder px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+              <div class="flex items-center gap-3">
+                <h2 class="text-base sm:text-lg font-extrabold text-emeraldDeep dark:text-goldAccent">${escapeHtml(nav.find(x => x.id === AppState.activeTab)?.label || "")}</h2>
+                <div id="sync-badge"></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openNotifsModal()" aria-label="الإشعارات" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold"><i class="fas fa-bell"></i>${unread ? `<span class="mr-1 text-red-600">${unread}</span>` : ""}</button>
+                <button onclick="toggleDarkMode()" aria-label="تبديل المظهر" class="px-2.5 py-1.5 rounded-xl border text-xs"><i class="fas ${AppState.darkMode ? 'fa-sun text-goldAccent' : 'fa-moon'}"></i></button>
+              </div>
+            </header>
+            <main id="module-content" class="p-4 sm:p-6 flex-1 max-w-7xl w-full mx-auto">${renderModule()}</main>
+          </div>
+        </div>
+      `;
+    }
+
+    function openNotifsModal() {
+      const u = AppState.currentUser;
+      const list = AppState.data.Notifications;
+      openModal("الإشعارات والتنبيهات", `
+        <div class="space-y-3">
+          ${list.length === 0 ? `<p class="text-center text-sm text-slate-400 py-6">لا توجد إشعارات.</p>` : list.map(n => `
+            <div class="p-3 rounded-xl border ${(n.readBy || []).includes(u.uid) ? 'bg-slate-50 dark:bg-darkBg' : 'bg-goldSoft border-goldAccent'} text-xs">
+              <div class="flex justify-between font-bold text-emeraldDeep mb-1"><span>${escapeHtml(n.title)}</span><span>${escapeHtml(n.date)}</span></div>
+              <p>${escapeHtml(n.body)}</p>
+            </div>
+          `).join("")}
+        </div>
+      `, "max-w-lg");
+    }
+
+    function renderModule() {
+      switch (AppState.activeTab) {
+        case "dashboard": return renderDashboard();
+        case "circles": return renderCircles();
+        case "students": return renderStudents();
+        case "admissions": return renderAdmissions();
+        case "attendance": return renderAttendance();
+        case "hifz": return renderHifz();
+        case "exams": return renderExams();
+        case "plans": return renderPlans();
+        case "staff": return renderStaff();
+        case "reports": return renderReports();
+        case "certificates": return renderCertificates();
+        case "announcements": return renderAnnouncements();
+        case "settings": return renderSettings();
+        case "student_portal": return renderStudentPortal();
+        case "guardian_portal": return renderGuardianPortal();
+        default: return renderDashboard();
+      }
+    }
+
+    /* ---------------- DASHBOARD ---------------- */
+    function renderDashboard() {
+      const students = scopedStudents();
+      const circles = scopedCircles();
+      const today = todayRiyadh();
+      const todayAtt = AppState.data.Attendance.filter(a => a.date === today && students.some(s => s.id === a.studentId));
+      const pres = todayAtt.filter(a => a.status === "حاضر" || a.status === "متأخر").length;
+      const attRate = todayAtt.length ? `${Math.round((pres / todayAtt.length) * 100)}%` : "—";
+      const totalJuz = students.reduce((sum, s) => sum + calcProgress(s.id).totalJuzHifz, 0).toFixed(1);
+      const khatmah = students.filter(s => calcProgress(s.id).percent >= 100 || s.level === "خاتم").length;
+
+      return `
+        <div class="space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><div class="text-xs text-slate-500">إجمالي الطلاب</div><div class="text-2xl font-extrabold text-emeraldDeep dark:text-goldAccent mt-1">${students.length}</div></div>
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><div class="text-xs text-slate-500">الحلقات النشطة</div><div class="text-2xl font-extrabold text-oliveCalm mt-1">${circles.length}</div></div>
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><div class="text-xs text-slate-500">نسبة الحضور اليوم</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${attRate}</div></div>
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><div class="text-xs text-slate-500">الأجزاء المحفوظة</div><div class="text-2xl font-extrabold text-goldAccent mt-1">${totalJuz}</div><div class="text-[11px] text-slate-400">الخاتمون: ${khatmah}</div></div>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><h3 class="font-bold text-sm mb-3">إنجاز الحلقات (صفحات)</h3><div class="h-64"><canvas id="ch-circles"></canvas></div></div>
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-200 dark:border-darkBorder"><h3 class="font-bold text-sm mb-3">توزيع الطلاب حسب المستوى</h3><div class="h-64"><canvas id="ch-levels"></canvas></div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initCharts() {
+      if (AppState.activeTab !== "dashboard" || typeof Chart === "undefined") return;
+      Object.values(AppState.charts).forEach(c => c && c.destroy());
+      const c1 = document.getElementById("ch-circles");
+      if (c1) {
+        const cir = scopedCircles();
+        AppState.charts.c1 = new Chart(c1, {
+          type: "bar",
+          data: {
+            labels: cir.map(c => c.name.replace("حلقة ", "")),
+            datasets: [
+              { label: "الحفظ (ص)", data: cir.map(c => AppState.data.MemorizationRecords.filter(r => r.circleId === c.id).reduce((s, r) => s + Number(r.pages || 0), 0)), backgroundColor: "#114232", borderRadius: 6 },
+              { label: "المراجعة (ص)", data: cir.map(c => AppState.data.RevisionRecords.filter(r => r.circleId === c.id).reduce((s, r) => s + Number(r.pages || 0), 0)), backgroundColor: "#C5A059", borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+      const c2 = document.getElementById("ch-levels");
+      if (c2) {
+        const studs = scopedStudents();
+        const lvls = ["مبتدئ", "متوسط", "متقدم", "خاتم"];
+        AppState.charts.c2 = new Chart(c2, {
+          type: "doughnut",
+          data: { labels: lvls, datasets: [{ data: lvls.map(l => studs.filter(s => s.level === l).length), backgroundColor: ["#94a3b8", "#4F6F52", "#114232", "#C5A059"] }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+    }
+
+    /* ---------------- CIRCLES ---------------- */
+    function renderCircles() {
+      const circles = scopedCircles();
+      const canEdit = hasPerm("circles");
+      return `
+        <div class="space-y-5">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-lg">الحلقات القرآنية (${circles.length})</h3>
+            ${canEdit ? `<button onclick="openCircleModal()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">+ إضافة حلقة</button>` : ""}
+          </div>
+          <div class="grid md:grid-cols-3 gap-5">
+            ${circles.map(c => {
+              const t = AppState.data.Teachers.find(x => x.id === c.teacherId);
+              const cnt = AppState.data.Students.filter(s => s.circleId === c.id && s.status === "منتظم").length;
+              return `<div class="bg-white dark:bg-darkCard p-5 rounded-2xl border space-y-2">
+                <div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-full bg-goldSoft text-emeraldDeep text-xs font-bold">${escapeHtml(c.type)}</span><span class="text-xs text-slate-400">${escapeHtml(c.time)}</span></div>
+                <h4 class="font-bold text-base">${escapeHtml(c.name)}</h4>
+                <div class="text-xs text-slate-500">المعلم: ${escapeHtml(t ? t.name : "غير محدد")} | السعة: ${cnt}/${escapeHtml(c.capacity)}</div>
+                ${canEdit ? `<button onclick="openCircleModal('${escapeHtml(c.id)}')" class="mt-2 px-3 py-1 rounded-lg border text-xs font-bold">تعديل</button>` : ""}
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openCircleModal(id = "") {
+      const c = id ? AppState.data.Circles.find(x => x.id === id) : {};
+      openModal(id ? "تعديل حلقة" : "إضافة حلقة جديدة", `
+        <form onsubmit="saveCircle(event, '${escapeHtml(id)}')" class="space-y-3">
+          <input type="text" id="cf-name" required value="${escapeHtml(c.name || "")}" placeholder="اسم الحلقة *" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          <div class="grid grid-cols-2 gap-3">
+            <select id="cf-type" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm"><option value="حفظ ومراجعة">حفظ ومراجعة</option><option value="تلقين وتصحيح تلاوة">تلقين وتصحيح تلاوة</option><option value="مسار الخاتمين">مسار الخاتمين</option></select>
+            <input type="number" id="cf-cap" required min="1" value="${escapeHtml(c.capacity || 20)}" placeholder="السعة" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          </div>
+          <select id="cf-tch" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm"><option value="">-- اختر المعلم --</option>${AppState.data.Teachers.map(t => `<option value="${escapeHtml(t.id)}" ${c.teacherId === t.id ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("")}</select>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="text" id="cf-days" value="${escapeHtml(c.days || "الأحد - الأربعاء")}" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+            <input type="text" id="cf-time" value="${escapeHtml(c.time || "بعد العصر")}" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">حفظ</button>
+        </form>
+      `, "max-w-md");
+    }
+
+    async function saveCircle(e, id) {
+      e.preventDefault();
+      await cloudWrite(async () => {
+        await fbDb.collection("circles").doc(id || genId("CIR")).set({
+          name: document.getElementById("cf-name").value.trim(),
+          type: document.getElementById("cf-type").value,
+          capacity: Number(document.getElementById("cf-cap").value),
+          teacherId: document.getElementById("cf-tch").value,
+          days: document.getElementById("cf-days").value.trim(),
+          time: document.getElementById("cf-time").value.trim(),
+          level: "متنوع", status: "active"
+        }, { merge: true });
+        await logAudit("حفظ حلقة", document.getElementById("cf-name").value);
+      });
+      closeModal(); showToast("تم حفظ الحلقة");
+    }
+
+    /* ---------------- STUDENTS (DEBOUNCED SEARCH + PAGINATION) ---------------- */
+    let sTimer = null;
+    function onStudentSearch(v) {
+      AppState.studentSearch = v; AppState.studentPage = 1;
+      clearTimeout(sTimer);
+      sTimer = setTimeout(() => {
+        const tb = document.getElementById("st-tbody");
+        if (tb) tb.innerHTML = buildStudentRows();
+      }, 150);
+    }
+
+    function buildStudentRows() {
+      let list = scopedStudents();
+      if (AppState.studentCircleFilter !== "ALL") list = list.filter(s => s.circleId === AppState.studentCircleFilter);
+      if (AppState.studentSearch) {
+        const q = AppState.studentSearch.toLowerCase();
+        list = list.filter(s => (s.fullName || "").toLowerCase().includes(q));
+      }
+      const start = (AppState.studentPage - 1) * 25;
+      const page = list.slice(start, start + 25);
+      const canSeeId = hasPerm("view_id");
+      if (!page.length) return `<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد نتائج.</td></tr>`;
+      return page.map(s => {
+        const c = AppState.data.Circles.find(x => x.id === s.circleId);
+        const p = calcProgress(s.id);
+        const masked = s.nationalId ? "******" + String(s.nationalId).slice(-4) : "-";
+        return `<tr class="border-t border-slate-100 dark:border-darkBorder">
+          <td class="p-3 font-bold">${escapeHtml(s.fullName)}</td>
+          <td class="p-3 font-mono text-xs">${escapeHtml(AppState.revealedIds[s.id] ? s.nationalId : masked)} ${canSeeId ? `<button onclick="AppState.revealedIds['${escapeHtml(s.id)}']=!AppState.revealedIds['${escapeHtml(s.id)}']; renderApp();" class="text-goldAccent"><i class="fas fa-eye"></i></button>` : ""}</td>
+          <td class="p-3">${escapeHtml(c ? c.name : "-")}</td>
+          <td class="p-3 font-bold text-emeraldDeep dark:text-goldAccent">${p.totalJuzHifz} جزء (${p.percent}%)</td>
+          <td class="p-3">${escapeHtml(s.status || "منتظم")}</td>
+          <td class="p-3"><button onclick="openStudentModal('${escapeHtml(s.id)}')" class="text-xs underline text-emeraldDeep dark:text-goldAccent">تعديل</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderStudents() {
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap justify-between gap-3">
+            <div class="flex gap-2">
+              <input type="text" id="st-search" value="${escapeHtml(AppState.studentSearch)}" oninput="onStudentSearch(this.value)" placeholder="بحث باسم الطالب..." class="px-3 py-2 rounded-xl border dark:bg-darkCard text-xs w-56" />
+              <select onchange="AppState.studentCircleFilter=this.value; renderApp();" class="px-3 py-2 rounded-xl border dark:bg-darkCard text-xs"><option value="ALL">جميع الحلقات</option>${scopedCircles().map(c => `<option value="${escapeHtml(c.id)}" ${AppState.studentCircleFilter === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}</select>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportStudentsCSV()" class="px-3 py-2 rounded-xl border text-xs font-bold">تصدير CSV</button>
+              ${hasPerm("students") ? `<button onclick="openStudentModal()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">+ إضافة طالب</button>` : ""}
+            </div>
+          </div>
+          <div class="bg-white dark:bg-darkCard rounded-2xl border overflow-x-auto">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-darkBg"><tr><th class="p-3">الاسم الرباعي</th><th class="p-3">الهوية</th><th class="p-3">الحلقة</th><th class="p-3">الإنجاز</th><th class="p-3">الحالة</th><th class="p-3">إجراء</th></tr></thead>
+              <tbody id="st-tbody">${buildStudentRows()}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openStudentModal(id = "") {
+      const s = id ? AppState.data.Students.find(x => x.id === id) : {};
+      openModal(id ? "تعديل طالب" : "إضافة طالب جديد", `
+        <form onsubmit="saveStudent(event, '${escapeHtml(id)}')" class="space-y-3">
+          <input type="text" id="sf-name" required value="${escapeHtml(s.fullName || "")}" placeholder="الاسم الرباعي *" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          <input type="text" id="sf-nid" required pattern="[12][0-9]{9}" maxlength="10" value="${escapeHtml(s.nationalId || "")}" placeholder="رقم الهوية (10 أرقام) *" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+          <select id="sf-cir" required class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm">${AppState.data.Circles.map(c => `<option value="${escapeHtml(c.id)}" ${s.circleId === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}</select>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="number" id="sf-prev" min="0" max="30" value="${escapeHtml(s.prevJuz || 0)}" placeholder="الأجزاء السابقة" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" />
+            <select id="sf-lvl" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm">${["مبتدئ", "متوسط", "متقدم", "خاتم"].map(l => `<option value="${l}" ${s.level === l ? "selected" : ""}>${l}</option>`).join("")}</select>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">حفظ الطالب</button>
+        </form>
+      `, "max-w-md");
+    }
+
+    async function saveStudent(e, id) {
+      e.preventDefault();
+      const nid = document.getElementById("sf-nid").value.trim();
+      if (!validateSaudiNid(nid)) return showToast("رقم الهوية غير صحيح.", "error");
+      if (AppState.data.Students.some(x => x.nationalId === nid && x.id !== id)) return showToast("رقم الهوية مسجل مسبقًا.", "error");
+      await cloudWrite(async () => {
+        await fbDb.collection("students").doc(id || genId("STD")).set({
+          fullName: document.getElementById("sf-name").value.trim(),
+          nationalId: nid,
+          circleId: document.getElementById("sf-cir").value,
+          prevJuz: Number(document.getElementById("sf-prev").value || 0),
+          level: document.getElementById("sf-lvl").value,
+          status: "منتظم", registerDate: todayRiyadh()
+        }, { merge: true });
+        await logAudit("حفظ طالب", document.getElementById("sf-name").value);
+      });
+      closeModal(); showToast("تم حفظ بيانات الطالب");
+    }
+
+    function exportStudentsCSV() {
+      const rows = [["الاسم الرباعي", "المستوى", "الأجزاء المحفوظة", "الحالة"]];
+      scopedStudents().forEach(s => rows.push([s.fullName, s.level, calcProgress(s.id).totalJuzHifz, s.status]));
+      const csv = "\uFEFF" + rows.map(r => r.map(sanitizeCsvCell).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `students_${todayRiyadh()}.csv`; a.click();
+    }
+
+    /* ---------------- ADMISSIONS ---------------- */
+    function renderAdmissions() {
+      const pend = AppState.data.PendingAdmissions.filter(a => a.status === "pending");
+      return `<div class="bg-white dark:bg-darkCard p-5 rounded-2xl border space-y-3">
+        <h3 class="font-bold">طلبات الالتحاق المعلقة (${pend.length})</h3>
+        ${pend.length === 0 ? `<p class="text-sm text-slate-400 py-6 text-center">لا توجد طلبات معلقة.</p>` : pend.map(r => `
+          <div class="p-4 rounded-xl border flex flex-wrap justify-between items-center gap-3 text-xs">
+            <div><strong class="text-sm">${escapeHtml(r.fullName)}</strong> (${escapeHtml(r.trackingCode || r.id)})<div class="text-slate-500">ولي الأمر: ${escapeHtml(r.guardianName)} (${escapeHtml(r.guardianPhone)}) | الحفظ السابق: ${escapeHtml(r.prevJuz || 0)} جزء</div></div>
+            <div class="flex gap-2">
+              <button onclick="approveReq('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg bg-emeraldDeep text-white font-bold">قبول</button>
+              <button onclick="rejectReq('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 font-bold">رفض</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>`;
+    }
+
+    async function approveReq(id) {
+      const r = AppState.data.PendingAdmissions.find(x => x.id === id);
+      if (!r) return;
+      if (AppState.data.Students.some(s => s.nationalId === r.nationalId)) return showToast("الهوية مسجلة مسبقًا.", "error");
+      await cloudWrite(async () => {
+        const gId = genId("GRD");
+        await fbDb.collection("guardians").doc(gId).set({ name: r.guardianName, phone: r.guardianPhone, consentPDPL: true });
+        await fbDb.collection("students").doc(genId("STD")).set({ fullName: r.fullName, nationalId: r.nationalId, guardianId: gId, circleId: r.preferredCircleId || (AppState.data.Circles[0]?.id || ""), prevJuz: Number(r.prevJuz || 0), level: "مبتدئ", status: "منتظم", registerDate: todayRiyadh() });
+        await fbDb.collection("registration_requests").doc(id).update({ status: "approved", decisionReason: "تم القبول بنجاح" });
+      });
+      showToast("تم قبول الطالب وإضافته للمجمع");
+    }
+
+    async function rejectReq(id) {
+      await cloudWrite(() => fbDb.collection("registration_requests").doc(id).update({ status: "rejected", decisionReason: "اعتذار من الإدارة" }));
+      showToast("تم رفض الطلب", "info");
+    }
+
+    /* ---------------- ATTENDANCE ---------------- */
+    let attDate = todayRiyadh();
+    let attCir = "";
+    function renderAttendance() {
+      const circles = scopedCircles();
+      if (!attCir || !circles.find(c => c.id === attCir)) attCir = circles[0]?.id || "";
+      const studs = AppState.data.Students.filter(s => s.circleId === attCir && s.status === "منتظم");
+      return `<div class="space-y-4">
+        <div class="bg-white dark:bg-darkCard p-4 rounded-2xl border flex flex-wrap justify-between gap-3">
+          <div class="flex gap-2">
+            <select onchange="attCir=this.value; renderApp();" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs font-bold">${circles.map(c => `<option value="${escapeHtml(c.id)}" ${attCir === c.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}</select>
+            <input type="date" value="${attDate}" max="${todayRiyadh()}" onchange="attDate=this.value; renderApp();" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs font-bold" />
+          </div>
+          <button onclick="saveAllPresent()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">تحضير الجميع (حاضر)</button>
+        </div>
+        <div class="bg-white dark:bg-darkCard rounded-2xl border overflow-x-auto">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-darkBg"><tr><th class="p-3">الطالب</th><th class="p-3">الحالة</th></tr></thead>
+            <tbody>${studs.map(s => {
+              const ex = AppState.data.Attendance.find(a => a.id === `${attCir}_${attDate}_${s.id}`);
+              const st = ex ? ex.status : "لم يُرصد";
+              return `<tr class="border-t"><td class="p-3 font-bold">${escapeHtml(s.fullName)}</td><td class="p-3"><select onchange="saveAtt('${escapeHtml(s.id)}', this.value)" class="px-2 py-1 rounded-lg border dark:bg-darkBg text-xs font-bold">${["لم يُرصد", "حاضر", "غائب", "متأخر", "غياب بعذر", "مستأذن"].map(o => `<option value="${o}" ${st === o ? "selected" : ""}>${o}</option>`).join("")}</select></td></tr>`;
+            }).join("")}</tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    async function saveAtt(studentId, status) {
+      if (status === "لم يُرصد") return;
+      await cloudWrite(async () => {
+        await fbDb.collection("attendance").doc(`${attCir}_${attDate}_${studentId}`).set({ circleId: attCir, date: attDate, studentId, status, recordedBy: AppState.currentUser.uid }, { merge: true });
+      });
+      showToast(`تم تسجيل الحالة: ${status}`);
+    }
+
+    async function saveAllPresent() {
+      const studs = AppState.data.Students.filter(s => s.circleId === attCir && s.status === "منتظم");
+      await cloudWrite(async () => {
+        const b = fbDb.batch();
+        studs.forEach(s => b.set(fbDb.collection("attendance").doc(`${attCir}_${attDate}_${s.id}`), { circleId: attCir, date: attDate, studentId: s.id, status: "حاضر", recordedBy: AppState.currentUser.uid }, { merge: true }));
+        await b.commit();
+      });
+      showToast("تم تحضير جميع طلاب الحلقة");
+    }
+
+    /* ---------------- HIFZ & REVISION ---------------- */
+    let hifzSid = "";
+    function renderHifz() {
+      const studs = scopedStudents();
+      if (!hifzSid || !studs.find(s => s.id === hifzSid)) hifzSid = studs[0]?.id || "";
+      const prog = calcProgress(hifzSid);
+      const logs = AppState.data.MemorizationRecords.filter(r => r.studentId === hifzSid);
+      return `<div class="space-y-5">
+        <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <select onchange="hifzSid=this.value; renderApp();" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-sm font-bold">${studs.map(s => `<option value="${escapeHtml(s.id)}" ${hifzSid === s.id ? "selected" : ""}>${escapeHtml(s.fullName)}</option>`).join("")}</select>
+            <div class="text-sm font-extrabold text-emeraldDeep dark:text-goldAccent">المحفوظ: ${prog.totalJuzHifz} / 30 جزء (${prog.percent}%)</div>
+          </div>
+          <div class="grid grid-cols-6 sm:grid-cols-10 gap-1.5">${prog.juzStatus.map((st, i) => `<div class="py-1.5 rounded-lg text-center text-xs font-bold ${st === 'completed' ? 'bg-emeraldDeep text-white' : st === 'in_progress' ? 'bg-goldAccent text-white' : 'bg-slate-100 dark:bg-darkBg text-slate-400'}">جزء ${i + 1}</div>`).join("")}</div>
+        </div>
+        <form onsubmit="saveHifz(event)" class="bg-white dark:bg-darkCard p-5 rounded-2xl border grid sm:grid-cols-5 gap-3">
+          <select id="hz-surah" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs font-bold">${QURAN_SURAHS.map(s => `<option value="${s.id}">${s.id}. ${s.name}</option>`).join("")}</select>
+          <input type="number" id="hz-from" min="1" value="1" placeholder="من آية" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" />
+          <input type="number" id="hz-to" min="1" value="7" placeholder="إلى آية" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" />
+          <input type="number" id="hz-score" min="0" max="100" value="95" placeholder="الدرجة" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" />
+          <button type="submit" class="py-2 rounded-xl bg-emeraldDeep text-white font-bold text-xs">تسجيل التسميع</button>
+        </form>
+        <div class="bg-white dark:bg-darkCard rounded-2xl border overflow-x-auto"><table class="w-full text-right text-xs"><thead class="bg-slate-50 dark:bg-darkBg"><tr><th class="p-3">التاريخ</th><th class="p-3">السورة</th><th class="p-3">الآيات</th><th class="p-3">الصفحات</th><th class="p-3">التقدير</th></tr></thead><tbody>${logs.map(l => `<tr class="border-t"><td class="p-3">${escapeHtml(l.date)}</td><td class="p-3 font-bold">${escapeHtml(l.surahName)}</td><td class="p-3">${l.fromAyah}-${l.toAyah}</td><td class="p-3">${l.pages}</td><td class="p-3 font-bold">${escapeHtml(l.rating)} (${l.score}%)</td></tr>`).join("")}</tbody></table></div>
+      </div>`;
+    }
+
+    async function saveHifz(e) {
+      e.preventDefault();
+      const st = AppState.data.Students.find(x => x.id === hifzSid);
+      if (!st) return;
+      const sId = Number(document.getElementById("hz-surah").value);
+      const surah = QURAN_SURAHS.find(x => x.id === sId);
+      const f = Number(document.getElementById("hz-from").value);
+      const t = Number(document.getElementById("hz-to").value);
+      if (f > t || t > surah.ayahs) return showToast("تحقق من أرقام الآيات.", "error");
+      const score = Number(document.getElementById("hz-score").value);
+      const pages = calcSegmentPages(sId, f, t);
+      const mems = AppState.data.MemorizationRecords.filter(r => r.studentId === st.id);
+      const isOverlap = hasOverlap(st, mems, sId, f, t);
+      const col = isOverlap ? "revision" : "memorization";
+      await cloudWrite(() => fbDb.collection(col).doc(genId(isOverlap ? "REV" : "MEM")).set({
+        studentId: st.id, circleId: st.circleId, surahId: sId, surahName: surah.name, fromAyah: f, toAyah: t,
+        pages, date: todayRiyadh(), rating: gradeFor(score), score, recordedBy: AppState.currentUser.uid, createdAt: new Date().toISOString()
+      }));
+      showToast(isOverlap ? "المقطع محفوظ سابقًا — تم تسجيله كمراجعة لمنع المضاعفة." : "تم تسجيل الحفظ الجديد بنجاح.");
+    }
+
+    /* ---------------- EXAMS, PLANS, STAFF, REPORTS, CERTS, SETTINGS ---------------- */
+    function renderExams() {
+      const res = AppState.data.ExamResults;
+      return `<div class="space-y-4">
+        <form onsubmit="saveExam(event)" class="bg-white dark:bg-darkCard p-5 rounded-2xl border grid sm:grid-cols-4 gap-3">
+          <select id="ex-st" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs">${scopedStudents().map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.fullName)}</option>`).join("")}</select>
+          <input type="text" id="ex-ti" required placeholder="عنوان الاختبار" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" />
+          <input type="number" id="ex-sc" min="0" max="100" value="95" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" />
+          <button type="submit" class="py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">رصد النتيجة</button>
+        </form>
+        <div class="bg-white dark:bg-darkCard rounded-2xl border overflow-x-auto"><table class="w-full text-right text-xs"><thead class="bg-slate-50 dark:bg-darkBg"><tr><th class="p-3">الطالب</th><th class="p-3">الاختبار</th><th class="p-3">الدرجة</th><th class="p-3">التقدير</th></tr></thead><tbody>${res.map(r => `<tr class="border-t"><td class="p-3 font-bold">${escapeHtml(AppState.data.Students.find(x => x.id === r.studentId)?.fullName || "-")}</td><td class="p-3">${escapeHtml(r.examTitle)}</td><td class="p-3 font-bold">${r.score}%</td><td class="p-3">${escapeHtml(gradeFor(r.score))}</td></tr>`).join("")}</tbody></table></div>
+      </div>`;
+    }
+    async function saveExam(e) {
+      e.preventDefault();
+      await cloudWrite(() => fbDb.collection("examResults").doc(genId("EXR")).set({ studentId: document.getElementById("ex-st").value, examTitle: document.getElementById("ex-ti").value.trim(), score: Number(document.getElementById("ex-sc").value), date: todayRiyadh() }));
+      showToast("تم رصد الاختبار");
+    }
+
+    function renderPlans() {
+      return `<div class="bg-white dark:bg-darkCard p-5 rounded-2xl border text-sm">إجمالي الخطط التعليمية المسجلة: <strong>${AppState.data.EducationalPlans.length}</strong></div>`;
+    }
+
+    function renderStaff() {
+      return `<div class="space-y-4">
+        <div class="flex justify-between items-center"><h3 class="font-bold">المعلمون والمشرفون</h3><button onclick="openAddTeacherModal()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">+ إضافة معلم</button></div>
+        <div class="grid md:grid-cols-3 gap-4">${AppState.data.Teachers.map(t => `<div class="bg-white dark:bg-darkCard p-5 rounded-2xl border"><h4 class="font-bold">${escapeHtml(t.name)}</h4><div class="text-xs text-slate-500">${escapeHtml(t.phone || "")} | ${escapeHtml(t.id)}</div></div>`).join("")}</div>
+      </div>`;
+    }
+    function openAddTeacherModal() {
+      openModal("إضافة معلم جديد", `<form onsubmit="saveTeacher(event)" class="space-y-3"><input type="text" id="tc-n" required placeholder="اسم المعلم *" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /><input type="tel" id="tc-p" placeholder="رقم الجوال" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-sm" /><button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDeep text-white font-bold">حفظ</button></form>`, "max-w-md");
+    }
+    async function saveTeacher(e) {
+      e.preventDefault();
+      await cloudWrite(() => fbDb.collection("teachers").doc(genId("TCH")).set({ name: document.getElementById("tc-n").value.trim(), phone: document.getElementById("tc-p").value.trim(), active: true }));
+      closeModal(); showToast("تمت إضافة المعلم");
+    }
+
+    function renderReports() {
+      return `<div class="bg-white dark:bg-darkCard p-6 rounded-2xl border space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3"><h3 class="font-bold text-lg">مركز التقارير الرسمية</h3><button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold"><i class="fas fa-print ml-1"></i> طباعة / PDF</button></div>
+        <div class="grid sm:grid-cols-3 gap-4 text-center"><div class="p-4 rounded-xl border"><div class="text-xl font-bold">${scopedStudents().length}</div><div class="text-xs">الطلاب</div></div><div class="p-4 rounded-xl border"><div class="text-xl font-bold">${scopedCircles().length}</div><div class="text-xs">الحلقات</div></div><div class="p-4 rounded-xl border"><div class="text-xl font-bold">${AppState.data.ExamResults.length}</div><div class="text-xs">الاختبارات</div></div></div>
+      </div>`;
+    }
+
+    function renderCertificates() {
+      const certs = AppState.data.Certificates;
+      return `<div class="space-y-4">
+        <form onsubmit="issueCert(event)" class="bg-white dark:bg-darkCard p-5 rounded-2xl border grid sm:grid-cols-3 gap-3">
+          <select id="ct-st" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs">${scopedStudents().map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.fullName)}</option>`).join("")}</select>
+          <select id="ct-tp" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs"><option>شهادة إتمام جزء</option><option>شهادة إتمام خمسة أجزاء</option><option>شهادة إتمام حفظ القرآن الكريم</option><option>شهادة التفوق والانتظام</option></select>
+          <button type="submit" class="py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">إصدار شهادة QR</button>
+        </form>
+        <div class="grid md:grid-cols-2 gap-5">${certs.map(c => `<div class="cert-border p-6 rounded-2xl text-slate-900 space-y-2"><div class="flex justify-between text-xs font-bold"><span>${escapeHtml(AppState.data.Settings.complexName)}</span><span class="font-mono text-emeraldDeep">${escapeHtml(c.id)}</span></div><h4 class="text-lg font-extrabold text-emeraldDeep">${escapeHtml(c.type)}</h4><div class="font-bold">${escapeHtml(c.studentFullName || "-")}</div><div class="flex justify-between items-end pt-3"><span class="text-xs">${escapeHtml(c.hijriDate)}</span><div id="qr-${escapeHtml(c.id)}"></div></div></div>`).join("")}</div>
+      </div>`;
+    }
+    async function issueCert(e) {
+      e.preventDefault();
+      const s = AppState.data.Students.find(x => x.id === document.getElementById("ct-st").value);
+      if (!s) return;
+      const cid = `CERT-${new Date().getFullYear()}-${genShortCode(8)}`;
+      const parts = s.fullName.trim().split(/\s+/);
+      const shortName = parts.length > 2 ? `${parts[0]} ... ${parts[parts.length - 1]}` : s.fullName;
+      const hijri = hijriAuto(todayRiyadh());
+      const type = document.getElementById("ct-tp").value;
+      await cloudWrite(async () => {
+        const b = fbDb.batch();
+        b.set(fbDb.collection("certificates").doc(cid), { studentId: s.id, studentFullName: s.fullName, type, hijriDate: hijri, gregorianDate: todayRiyadh(), revoked: false });
+        b.set(fbDb.collection("public_certificates").doc(cid), { certId: cid, publicStudentName: shortName, type, hijriDate: hijri, gregorianDate: todayRiyadh(), revoked: false });
+        await b.commit();
+      });
+      showToast(`تم إصدار الشهادة: ${cid}`);
+    }
+    function renderQRs() {
+      if (AppState.activeTab !== "certificates" || typeof QRCode === "undefined") return;
+      AppState.data.Certificates.forEach(c => {
+        const el = document.getElementById(`qr-${c.id}`);
+        if (el && !el.hasChildNodes()) {
+          new QRCode(el, { text: `${window.location.href.split("#")[0]}#verify=${c.id}`, width: 52, height: 52, colorDark: "#114232" });
+        }
+      });
+    }
+
+    function renderAnnouncements() {
+      return `<div class="space-y-4">
+        <form onsubmit="addAnn(event)" class="bg-white dark:bg-darkCard p-5 rounded-2xl border space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3"><input type="text" id="an-t" required placeholder="عنوان الإعلان" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs" /><select id="an-a" class="px-3 py-2 rounded-xl border dark:bg-darkBg text-xs"><option value="الجميع">الجميع (الواجهة العامة)</option><option value="الطلاب">الطلاب</option><option value="أولياء الأمور">أولياء الأمور</option></select></div>
+          <textarea id="an-b" required rows="2" placeholder="تفاصيل الإعلان" class="w-full px-3 py-2 rounded-xl border dark:bg-darkBg text-xs"></textarea>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">نشر الإعلان</button>
+        </form>
+      </div>`;
+    }
+    async function addAnn(e) {
+      e.preventDefault();
+      await cloudWrite(async () => {
+        await fbDb.collection("announcements").doc(genId("ANN")).set({ title: document.getElementById("an-t").value.trim(), category: "إعلان", audience: document.getElementById("an-a").value, summary: document.getElementById("an-b").value.trim(), date: todayRiyadh() });
+        await syncPublicSummary();
+      });
+      showToast("تم نشر الإعلان");
+    }
+
+    function renderSettings() {
+      return `<div class="bg-white dark:bg-darkCard p-6 rounded-2xl border space-y-4">
+        <h3 class="font-bold text-lg text-emeraldDeep dark:text-goldAccent">الإعدادات والأمان والنسخ الاحتياطي</h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="block text-xs font-bold mb-1">رفع شعار المجمع (Firebase Storage)</label><input type="file" accept="image/*" onchange="uploadLogo(event, 'complexLogo')" class="text-xs" /></div>
+          <div><label class="block text-xs font-bold mb-1">رفع شعار الجمعية (Firebase Storage)</label><input type="file" accept="image/*" onchange="uploadLogo(event, 'associationLogo')" class="text-xs" /></div>
+        </div>
+        <button onclick="downloadBackup()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-bold">تنزيل نسخة احتياطية منقّحة (PDPL JSON)</button>
+      </div>`;
+    }
+    function uploadLogo(e, field) {
+      const f = e.target.files[0]; if (!f || !fbStorage) return;
+      cloudWrite(async () => {
+        const ref = fbStorage.ref(`official_logos/${field}_${Date.now()}`);
+        await ref.put(f);
+        const url = await ref.getDownloadURL();
+        await fbDb.collection("settings").doc("general").set({ [field]: url }, { merge: true });
+        await syncPublicSummary();
+      });
+      showToast("تم رفع الشعار بنجاح");
+    }
+    function downloadBackup() {
+      const clone = JSON.parse(JSON.stringify(AppState.data));
+      clone.Students = (clone.Students || []).map(s => ({ ...s, nationalId: "REDACTED" }));
+      const a = document.createElement("a");
+      a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clone, null, 2));
+      a.download = `almuhsin_backup_${todayRiyadh()}.json`; a.click();
+    }
+
+    function renderStudentPortal() {
+      const s = AppState.data.Students.find(x => x.id === AppState.currentUser.refId);
+      if (!s) return `<div class="p-8 text-center text-red-600 font-bold">لم يتم ربط حسابك بملف طالب بعد، راجع الإدارة.</div>`;
+      const p = calcProgress(s.id);
+      return `<div class="bg-gradient-to-l from-emeraldDeep to-oliveCalm text-white p-6 rounded-2xl"><h3 class="text-2xl font-extrabold">${escapeHtml(s.fullName)}</h3><p class="text-sm mt-1">الإنجاز: ${p.totalJuzHifz} / 30 جزء (${p.percent}%)</p></div>`;
+    }
+    function renderGuardianPortal() {
+      const kids = AppState.data.Students.filter(s => s.guardianId === AppState.currentUser.refId);
+      return `<div class="space-y-4">${kids.length ? kids.map(k => `<div class="bg-white dark:bg-darkCard p-5 rounded-2xl border"><h4 class="font-bold">${escapeHtml(k.fullName)}</h4><p class="text-xs text-slate-500">الإنجاز: ${calcProgress(k.id).totalJuzHifz} جزء</p></div>`).join("") : `<p class="text-center text-slate-400 py-8">لا يوجد أبناء مرتبطون بحسابك حاليًا.</p>`}</div>`;
+    }
+
+    function renderApp() {
+      const root = document.getElementById("app");
+      if (!AppState.currentUser) root.innerHTML = renderPublicPortal();
+      else { root.innerHTML = renderShell(); updateSyncBadge(); setTimeout(() => { initCharts(); renderQRs(); }, 30); }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.classList.toggle("dark", AppState.darkMode);
+      initPublicSync();
+      renderApp();
+      const hm = window.location.hash.match(/verify=([A-Za-z0-9-]+)/);
+      if (hm) setTimeout(() => openVerifyCertModal(hm[1]), 300);
+    });
+  </script>
+</body>
+</html>
